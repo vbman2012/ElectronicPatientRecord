@@ -41,15 +41,12 @@ class Settings(BaseSettings):
     BACKEND_CORS_ORIGINS: Annotated[
         List[str], BeforeValidator(parse_cors_origins)
     ] = [
-        "http://epr.localhost",
-        "http://localhost:3000",
-        "http://localhost:4000",
-        "http://192.168.1.78:3000",
-        "http://192.168.1.10:3000",
-        "https://102e-197-35-207-219.ngrok-free.app",
-        "http://102e-197-35-207-219.ngrok-free.app",
-        "102e-197-35-207-219.ngrok-free.app",
-        "localhost:8000"
+        "localhost:3000",
+        "localhost:4000",
+        "192.168.1.78:3000",
+        "192.168.1.10:3000",
+        "localhost:8000",
+        "0.0.0.0:3000",
     ]
 
     # File Uploads

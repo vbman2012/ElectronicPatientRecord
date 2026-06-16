@@ -12,18 +12,6 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
   ],
   
-  // DevServer configurations (host, port, allowedHosts)
-  devServer: {
-    host: '0.0.0.0',
-    port: 3000,
-    allowedHosts: [
-      'localhost',
-      '127.0.0.1',
-      '192.168.1.78',
-      '192.168.1.10'
-    ]
-  },
-
   css: [
     '~/assets/css/main.css'
   ],
@@ -69,6 +57,8 @@ export default defineNuxtConfig({
     devProxy: {
       '/api/**': {
         target: 'http://localhost:8000',
+        changeOrigin: true,
+        prependPath: true
       }
     }
   },

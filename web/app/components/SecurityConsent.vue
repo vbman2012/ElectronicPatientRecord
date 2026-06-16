@@ -46,10 +46,10 @@
     </div>
 
     <!-- 2. Security & Permissions Center Modal -->
-    <UModal v-model:open="permissionsModalOpen">
+    <UModal v-model:open="permissionsModalOpen" scrollable class="max-w-lg w-full">
       <template #content>
-        <div class="p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6">
-          <div class="flex justify-between items-start border-b border-slate-800 pb-4">
+        <div class="p-4 sm:p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6 max-h-[85vh] overflow-y-auto">
+          <div class="flex justify-between items-start border-b border-slate-800 pb-4 gap-4">
             <div class="space-y-1">
               <h3 class="text-lg font-bold text-slate-100">
                 {{ currentLang === 'ar' ? 'مركز صلاحيات وأمان المتصفح' : 'System Security & Device Permissions' }}
@@ -66,26 +66,26 @@
               @click="permissionsModalOpen = false"
             />
           </div>
-
+ 
           <!-- Permissions List -->
           <div class="space-y-4">
             <!-- Camera Row -->
-            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="p-2 rounded-lg bg-teal-500/10 text-teal-400">
+            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3">
+                <span class="p-2 rounded-lg bg-teal-500/10 text-teal-400 shrink-0">
                   <UIcon name="i-heroicons-camera" class="w-5 h-5" />
                 </span>
                 <div class="flex-grow">
                   <span class="text-sm font-semibold text-slate-200 block">
                     {{ currentLang === 'ar' ? 'صلاحية الكاميرا (المسح الضوئي)' : 'Camera Access (Document Scanner)' }}
                   </span>
-                  <span class="text-xs text-slate-500">
+                  <span class="text-xs text-slate-500 block mt-0.5">
                     {{ currentLang === 'ar' ? 'مطلوب لالتقاط صور التقارير والروشتات الطبية للمريض' : 'Required to capture radiology scans & paper documents.' }}
                   </span>
                 </div>
               </div>
-
-              <div class="flex items-center gap-2">
+ 
+              <div class="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 <span
                   class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
                   :class="getStatusBadgeClass(permissionStatus.camera)"
@@ -103,24 +103,24 @@
                 </UButton>
               </div>
             </div>
-
+ 
             <!-- Microphone Row -->
-            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3">
+                <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 shrink-0">
                   <UIcon name="i-heroicons-microphone" class="w-5 h-5" />
                 </span>
                 <div class="flex-grow">
                   <span class="text-sm font-semibold text-slate-200 block">
                     {{ currentLang === 'ar' ? 'صلاحية الميكروفون (الإملاء الصوتي)' : 'Microphone Access (Voice Dictation)' }}
                   </span>
-                  <span class="text-xs text-slate-500">
+                  <span class="text-xs text-slate-500 block mt-0.5">
                     {{ currentLang === 'ar' ? 'يستخدم لإملاء الملاحظات والتشخيصات الطبية صوتياً' : 'Allows dictating visit consult remarks and clinical notes.' }}
                   </span>
                 </div>
               </div>
-
-              <div class="flex items-center gap-2">
+ 
+              <div class="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 <span
                   class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
                   :class="getStatusBadgeClass(permissionStatus.microphone)"
@@ -138,24 +138,24 @@
                 </UButton>
               </div>
             </div>
-
+ 
             <!-- Notifications Row -->
-            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="p-2 rounded-lg bg-purple-500/10 text-purple-400">
+            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3">
+                <span class="p-2 rounded-lg bg-purple-500/10 text-purple-400 shrink-0">
                   <UIcon name="i-heroicons-bell" class="w-5 h-5" />
                 </span>
                 <div class="flex-grow">
                   <span class="text-sm font-semibold text-slate-200 block">
                     {{ currentLang === 'ar' ? 'تنبيهات النظام' : 'System Notifications' }}
                   </span>
-                  <span class="text-xs text-slate-500">
+                  <span class="text-xs text-slate-500 block mt-0.5">
                     {{ currentLang === 'ar' ? 'مهم للحصول على تنبيهات وتحذيرات المؤشرات الحيوية الطارئة' : 'Used for urgent blood pressure or glucose vital alerts.' }}
                   </span>
                 </div>
               </div>
-
-              <div class="flex items-center gap-2">
+ 
+              <div class="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 <span
                   class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
                   :class="getStatusBadgeClass(permissionStatus.notifications)"
@@ -174,7 +174,7 @@
               </div>
             </div>
           </div>
-
+ 
           <!-- Help Info for blocked state -->
           <div
             v-if="hasBlockedPermission"
@@ -192,7 +192,7 @@
               </p>
             </div>
           </div>
-
+ 
           <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
             <UButton color="gray" variant="soft" @click="permissionsModalOpen = false">
               {{ currentLang === 'ar' ? 'إغلاق' : 'Close' }}

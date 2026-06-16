@@ -35,7 +35,7 @@
           </div>
 
           <UFormField :label="t('notes')" name="notes">
-            <UInput v-model="sugarForm.notes" placeholder="Notes..." />
+            <UInput v-model="sugarForm.notes" placeholder="Notes..." class="w-full"/>
           </UFormField>
 
           <UButton type="submit" color="teal" block :loading="sugarSubmitting">
@@ -127,7 +127,7 @@
           </div>
 
           <UFormField :label="t('notes')" name="notes">
-            <UInput v-model="bpForm.notes" placeholder="Notes..." />
+            <UInput v-model="bpForm.notes" placeholder="Notes..." class="w-full"/>
           </UFormField>
 
           <UButton type="submit" color="teal" block :loading="bpSubmitting">

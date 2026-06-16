@@ -10,7 +10,11 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxt/fonts": "0.14.0",
+    "@nuxt/icon": "2.2.3",
+    "@nuxt/image": "2.0.0",
     "@nuxt/ui": "^4.8.2",
+    "@nuxtjs/color-mode": "4.0.1",
     "@pinia/nuxt": "^0.11.3",
     "nuxt": "^4.4.8",
     "pinia": "^3.0.4",

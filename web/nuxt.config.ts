@@ -7,10 +7,7 @@ export default defineNuxtConfig({
   future: {
     compatibilityVersion: 4,
   },
-  modules: [
-    '@nuxt/ui',
-    '@pinia/nuxt',
-  ],
+  modules: ['@nuxt/ui', '@pinia/nuxt', '@nuxt/icon', '@nuxt/image', '@nuxt/fonts', '@nuxtjs/color-mode'],
   
   css: [
     '~/assets/css/main.css'
@@ -55,10 +52,9 @@ export default defineNuxtConfig({
     compressPublicAssets: true, // Compress assets for faster LCP and network performance
     minify: true,
     devProxy: {
-      '/api/**': {
+      '/api': {
         target: 'http://localhost:8000',
-        changeOrigin: true,
-        prependPath: true
+        changeOrigin: true
       }
     }
   },

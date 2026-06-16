@@ -41,12 +41,8 @@ class Settings(BaseSettings):
     BACKEND_CORS_ORIGINS: Annotated[
         List[str], BeforeValidator(parse_cors_origins)
     ] = [
-        "localhost:3000",
-        "localhost:4000",
-        "192.168.1.78:3000",
-        "192.168.1.10:3000",
-        "localhost:8000",
-        "0.0.0.0:3000",
+        "http://localhost:3000",
+        "http://localhost:8000",
     ]
 
     # File Uploads

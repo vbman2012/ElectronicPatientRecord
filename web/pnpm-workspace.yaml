@@ -5,4 +5,5 @@ allowBuilds:
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild
+  - sharp@0.34.5
   - vue-demi

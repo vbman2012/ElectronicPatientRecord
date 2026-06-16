@@ -47,11 +47,15 @@ class TrackerService:
         
         from app.services.audit import audit_service
         from app.repositories.patient import patient_repository
+        from sqlalchemy.orm import make_transient
+        
         patient = patient_repository.get(db, id=reading.patient_id)
         patient_name = patient.full_name if patient else "Unknown"
+        description = f"Deleted glucose log of {reading.reading_value} mg/dL ({reading.reading_type}) for patient {patient_name}"
         
         db.delete(reading)
         db.commit()
+        make_transient(reading)
         
         audit_service.log_action(
             db,
@@ -59,7 +63,7 @@ class TrackerService:
             action="DELETE",
             entity_type="sugar",
             entity_id=reading_id,
-            description=f"Deleted glucose log of {reading.reading_value} mg/dL ({reading.reading_type}) for patient {patient_name}"
+            description=description
         )
         return reading
 
@@ -104,11 +108,15 @@ class TrackerService:
             
         from app.services.audit import audit_service
         from app.repositories.patient import patient_repository
+        from sqlalchemy.orm import make_transient
+        
         patient = patient_repository.get(db, id=reading.patient_id)
         patient_name = patient.full_name if patient else "Unknown"
+        description = f"Deleted BP log of {reading.systolic}/{reading.diastolic} mmHg for patient {patient_name}"
         
         db.delete(reading)
         db.commit()
+        make_transient(reading)
         
         audit_service.log_action(
             db,
@@ -116,7 +124,7 @@ class TrackerService:
             action="DELETE",
             entity_type="bp",
             entity_id=reading_id,
-            description=f"Deleted BP log of {reading.systolic}/{reading.diastolic} mmHg for patient {patient_name}"
+            description=description
         )
         return reading
 

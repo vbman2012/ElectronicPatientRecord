@@ -344,7 +344,7 @@
 
                 <!-- Tags -->
                 <UFormField :label="currentLang === 'ar' ? 'الوسوم (مفصولة بفاصلة)' : 'Tags (comma separated)'" name="tags">
-                  <UInput v-model="uploadForm.tags" type="text" placeholder="blood, cbc, lab" />
+                  <UInput v-model="uploadForm.tags" type="text" placeholder="blood, cbc, lab"  class="w-full" />
                 </UFormField>
 
                 <!-- Save Format Toggle -->
@@ -373,7 +373,7 @@
 
                 <!-- Notes -->
                 <UFormField :label="t('notes')" name="notes">
-                  <UTextarea v-model="uploadForm.notes" placeholder="General file remarks..." :rows="3" />
+                  <UTextarea v-model="uploadForm.notes" class="w-full" placeholder="General file remarks..." :rows="3" />
                 </UFormField>
               </div>
             </div>

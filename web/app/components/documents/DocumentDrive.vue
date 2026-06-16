@@ -264,6 +264,56 @@
                     </UButton>
                   </div>
                 </div>
+
+                <!-- Scanner Controls (visible after capture/selection of image) -->
+                <div v-if="capturedImage" class="p-4 bg-slate-950/60 backdrop-blur-md border border-slate-800 rounded-xl space-y-4 mt-4">
+                  <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <UIcon name="i-heroicons-sparkles" class="w-4 h-4 text-teal-400" />
+                    <span class="text-xs font-bold text-slate-200">
+                      {{ currentLang === 'ar' ? 'خيارات تحسين المستند والتعرف على النصوص' : 'Document Scanner & OCR Options' }}
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <!-- Scan Mode Selector -->
+                    <UFormField :label="currentLang === 'ar' ? 'وضع المسح' : 'Scan Mode'">
+                      <USelect
+                        v-model="scanSettings.mode"
+                        :items="scanModeOptions"
+                        class="w-full"
+                      />
+                    </UFormField>
+
+                    <!-- OCR Language Selector -->
+                    <UFormField :label="currentLang === 'ar' ? 'لغة التعرف (OCR)' : 'OCR Language'">
+                      <USelect
+                        v-model="scanSettings.language"
+                        :items="ocrLanguageOptions"
+                        class="w-full"
+                      />
+                    </UFormField>
+                  </div>
+
+                  <!-- Auto-Crop Checkbox -->
+                  <div class="flex items-center gap-2 py-1">
+                    <UCheckbox
+                      v-model="scanSettings.autoCrop"
+                      :label="currentLang === 'ar' ? 'اكتشاف حدود الصفحة وقصها تلقائياً' : 'Auto-detect borders and perspective crop'"
+                    />
+                  </div>
+
+                  <!-- Scan & Enhance Action Button -->
+                  <UButton
+                    type="button"
+                    color="teal"
+                    icon="i-heroicons-sparkles"
+                    class="w-full justify-center"
+                    :loading="enhancing"
+                    @click="enhanceCapturedImage"
+                  >
+                    {{ enhancing ? (currentLang === 'ar' ? 'جاري معالجة المستند...' : 'Processing scan...') : (currentLang === 'ar' ? 'تحسين المستند والتعرف على النصوص' : 'Scan & Enhance') }}
+                  </UButton>
+                </div>
               </div>
 
               <!-- Right Side: Document Details -->
@@ -295,6 +345,30 @@
                 <!-- Tags -->
                 <UFormField :label="currentLang === 'ar' ? 'الوسوم (مفصولة بفاصلة)' : 'Tags (comma separated)'" name="tags">
                   <UInput v-model="uploadForm.tags" type="text" placeholder="blood, cbc, lab" />
+                </UFormField>
+
+                <!-- Save Format Toggle -->
+                <UFormField :label="currentLang === 'ar' ? 'صيغة حفظ الملف' : 'Save Format'" name="save_as_pdf">
+                  <div class="flex gap-2 p-1 bg-slate-950/60 rounded-lg border border-slate-800 text-xs w-full">
+                    <button
+                      type="button"
+                      class="flex-1 py-1.5 px-3 rounded-md font-semibold transition-colors flex items-center justify-center gap-1.5"
+                      :class="!uploadForm.save_as_pdf ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20' : 'text-slate-400 hover:text-slate-200'"
+                      @click="uploadForm.save_as_pdf = false"
+                    >
+                      <UIcon name="i-heroicons-photo" class="w-4 h-4" />
+                      {{ currentLang === 'ar' ? 'صورة (JPEG)' : 'Image (JPEG)' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="flex-1 py-1.5 px-3 rounded-md font-semibold transition-colors flex items-center justify-center gap-1.5"
+                      :class="uploadForm.save_as_pdf ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20' : 'text-slate-400 hover:text-slate-200'"
+                      @click="uploadForm.save_as_pdf = true"
+                    >
+                      <UIcon name="i-heroicons-document-text" class="w-4 h-4" />
+                      {{ currentLang === 'ar' ? 'ملف PDF' : 'PDF Document' }}
+                    </button>
+                  </div>
                 </UFormField>
 
                 <!-- Notes -->
@@ -378,6 +452,14 @@ const cameraError = ref(null);
 const capturedImage = ref(null);
 let stream = null;
 
+// Scanner enhancement and OCR states
+const enhancing = ref(false);
+const scanSettings = ref({
+  mode: 'color_enhanced',
+  language: 'eng+ara',
+  autoCrop: true,
+});
+
 const previewModalOpen = ref(false);
 const previewDoc = ref(null);
 const previewUrl = ref('');
@@ -388,7 +470,8 @@ const uploadForm = ref({
   document_date: new Date().toISOString().substring(0, 10),
   issuing_authority: '',
   notes: '',
-  tags: ''
+  tags: '',
+  save_as_pdf: false
 });
 
 const categories = computed(() => [
@@ -406,6 +489,18 @@ const uploadCategoryOptions = computed(() => [
   { value: 'radiology', label: currentLang.value === 'ar' ? 'تقرير أشعة' : 'Radiology' },
   { value: 'report', label: currentLang.value === 'ar' ? 'تقرير طبي' : 'Medical Report' },
   { value: 'medical_image', label: currentLang.value === 'ar' ? 'صورة طبية' : 'Clinical Image' }
+]);
+
+const scanModeOptions = computed(() => [
+  { value: 'color_enhanced', label: currentLang.value === 'ar' ? 'ألوان محسنة' : 'Color Enhanced' },
+  { value: 'black_white', label: currentLang.value === 'ar' ? 'أبيض وأسود' : 'Black & White' },
+  { value: 'original', label: currentLang.value === 'ar' ? 'الأصل' : 'Original' }
+]);
+
+const ocrLanguageOptions = computed(() => [
+  { value: 'eng+ara', label: currentLang.value === 'ar' ? 'إنجليزية + عربية' : 'English + Arabic' },
+  { value: 'eng', label: currentLang.value === 'ar' ? 'إنجليزية فقط' : 'English Only' },
+  { value: 'ara', label: currentLang.value === 'ar' ? 'عربية فقط' : 'Arabic Only' }
 ]);
 
 const filteredDocs = computed(() => {
@@ -470,6 +565,17 @@ const onFileSelected = (event) => {
     if (!uploadForm.value.file_name) {
       uploadForm.value.file_name = file.name.replace(/\.[^/.]+$/, "");
     }
+    
+    // Generate a preview if selected file is an image
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        capturedImage.value = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      capturedImage.value = null;
+    }
   }
 };
 
@@ -494,6 +600,7 @@ const handleUpload = async () => {
     if (uploadForm.value.tags) {
       formData.append('tags', uploadForm.value.tags);
     }
+    formData.append('save_as_pdf', uploadForm.value.save_as_pdf ? 'true' : 'false');
 
     await documentService.upload(props.patientId, formData);
     
@@ -510,7 +617,8 @@ const handleUpload = async () => {
       document_date: new Date().toISOString().substring(0, 10),
       issuing_authority: '',
       notes: '',
-      tags: ''
+      tags: '',
+      save_as_pdf: false
     };
     loadDocuments();
   } catch (error) {
@@ -643,12 +751,56 @@ const dataURItoBlob = (dataURI) => {
   return new Blob([ab], { type: mimeString });
 };
 
+const enhanceCapturedImage = async () => {
+  if (!selectedFile.value) return;
+  enhancing.value = true;
+  try {
+    const formData = new FormData();
+    formData.append('file', selectedFile.value);
+    formData.append('mode', scanSettings.value.mode);
+    formData.append('auto_crop', scanSettings.value.autoCrop ? 'true' : 'false');
+    formData.append('language', scanSettings.value.language);
+
+    const res = await documentService.processScan(formData);
+    
+    // Update preview with enhanced image
+    capturedImage.value = res.processed_image;
+    
+    // Pre-fill notes with OCR text
+    if (res.ocr_text) {
+      uploadForm.value.notes = res.ocr_text;
+    }
+    
+    // Replace selectedFile with enhanced image file so it is uploaded
+    const blob = dataURItoBlob(res.processed_image);
+    selectedFile.value = new File([blob], uploadForm.value.file_name.endsWith('.pdf') ? 'enhanced_document.pdf' : 'enhanced_document.jpg', { type: 'image/jpeg' });
+    
+    toast.add({
+      title: currentLang.value === 'ar' ? 'تم تحسين المستند واستخراج النصوص بنجاح!' : 'Document enhanced and OCR text extracted successfully!',
+      color: 'green'
+    });
+  } catch (error) {
+    console.error('Enhancement error:', error);
+    toast.add({
+      title: error.message || 'Failed to enhance document',
+      color: 'red'
+    });
+  } finally {
+    enhancing.value = false;
+  }
+};
+
 // Watcher to clean up camera on close
 watch(uploadModalOpen, (newVal) => {
   if (!newVal) {
     stopCamera();
     uploadMode.value = 'file';
     capturedImage.value = null;
+    scanSettings.value = {
+      mode: 'color_enhanced',
+      language: 'eng+ara',
+      autoCrop: true,
+    };
     if (fileInputRef.value) {
       fileInputRef.value.value = '';
     }

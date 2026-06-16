@@ -170,6 +170,44 @@ def delete_patient_visit(
     return visit_service.delete_visit(db, visit_id=visit_id, actor_id=current_user.id)
 
 
+@router.post("/documents/process-scan")
+def process_scanned_image(
+    current_user: User = Depends(get_current_active_user),
+    file: UploadFile = File(...),
+    mode: str = Form("color_enhanced"),
+    auto_crop: bool = Form(True),
+    language: str = Form("eng+ara"),
+):
+    """
+    Process captured document image using OpenCV (perspective warp, lighting enhancement)
+    and PyTesseract (OCR). Returns enhanced image (Base64 JPEG) and OCR text.
+    """
+    from app.utils.scanner import process_scan, run_ocr
+    import base64
+    import cv2
+    
+    try:
+        # Read uploaded image bytes
+        contents = file.file.read()
+        
+        # Run scanning pipeline
+        processed_img = process_scan(contents, mode=mode, auto_crop=auto_crop)
+        
+        # Run OCR
+        ocr_text = run_ocr(processed_img, lang=language)
+        
+        # Encode processed image back to base64 JPEG
+        _, encoded_img = cv2.imencode(".jpg", processed_img)
+        base64_img = base64.b64encode(encoded_img).decode("utf-8")
+        
+        return {
+            "processed_image": f"data:image/jpeg;base64,{base64_img}",
+            "ocr_text": ocr_text
+        }
+    except Exception as e:
+        raise BadRequestException(f"Failed to process scan: {str(e)}")
+
+
 @router.post("/{patient_id}/documents", response_model=DocumentResponse)
 def upload_patient_document(
     patient_id: str,
@@ -182,6 +220,7 @@ def upload_patient_document(
     issuing_authority: Optional[str] = Form(None),
     notes: Optional[str] = Form(None),
     tags: Optional[str] = Form(None),
+    save_as_pdf: bool = Form(False),
 ):
     """
     Upload a medical document for a patient.
@@ -203,7 +242,7 @@ def upload_patient_document(
     )
     
     return document_service.create_document(
-        db, patient_id=patient_id, uploaded_by_id=current_user.id, file=file, metadata=doc_in
+        db, patient_id=patient_id, uploaded_by_id=current_user.id, file=file, metadata=doc_in, save_as_pdf=save_as_pdf
     )
 
 

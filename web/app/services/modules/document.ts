@@ -21,6 +21,13 @@ export const documentService = {
     });
   },
 
+  processScan(formData: FormData) {
+    return useApiFetch('/patients/documents/process-scan', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+
   getDownloadUrl(patientId: string, docId: string) {
     const config = useRuntimeConfig();
     const baseURL = config.public.apiBaseUrl;

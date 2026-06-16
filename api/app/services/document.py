@@ -33,14 +33,42 @@ class DocumentService:
         patient_id: Any,
         uploaded_by_id: Any,
         file: UploadFile,
-        metadata: DocumentCreate
+        metadata: DocumentCreate,
+        save_as_pdf: bool = False
     ) -> Document:
-        file_path, file_type = self._save_file(file)
+        if save_as_pdf and (file.content_type and file.content_type.startswith("image/")):
+            from PIL import Image
+            import io
+            
+            # Read image bytes
+            image_bytes = file.file.read()
+            # Open in Pillow
+            img = Image.open(io.BytesIO(image_bytes))
+            
+            # Create a new unique file name with .pdf extension
+            upload_path = settings.UPLOAD_DIR
+            os.makedirs(upload_path, exist_ok=True)
+            unique_id = uuid.uuid4().hex
+            
+            clean_filename = f"{unique_id}_scanned_document.pdf"
+            file_path = os.path.join(upload_path, clean_filename)
+            
+            # Convert and save as PDF
+            img.convert("RGB").save(file_path, format="PDF")
+            file_type = "application/pdf"
+            
+            # Ensure file_name ends with .pdf
+            file_name = metadata.file_name
+            if not file_name.lower().endswith(".pdf"):
+                file_name = f"{file_name}.pdf"
+        else:
+            file_path, file_type = self._save_file(file)
+            file_name = metadata.file_name
         
         db_obj = Document(
             patient_id=patient_id,
             uploaded_by_id=uploaded_by_id,
-            file_name=metadata.file_name,
+            file_name=file_name,
             file_path=file_path,
             file_type=file_type,
             category=metadata.category,

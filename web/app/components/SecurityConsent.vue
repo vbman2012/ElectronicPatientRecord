@@ -1,0 +1,366 @@
+<template>
+  <div>
+    <!-- 1. Cookie Consent Banner -->
+    <div
+      v-if="showCookieBanner"
+      class="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md p-6 bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl backdrop-blur-md z-[9999] transition-transform duration-300 transform translate-y-0"
+    >
+      <div class="space-y-4">
+        <div class="flex items-start gap-3">
+          <span class="p-2 bg-teal-500/10 text-teal-400 rounded-lg">
+            <UIcon name="i-heroicons-shield-check" class="w-6 h-6" />
+          </span>
+          <div class="space-y-1">
+            <h4 class="text-sm font-bold text-slate-100">
+              {{ currentLang === 'ar' ? 'ملفات تعريف الارتباط والأمان' : 'Cookies & Browser Security' }}
+            </h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              {{ currentLang === 'ar' 
+                ? 'نحن نستخدم ملفات تعريف الارتباط لتأمين حسابك وحفظ تفضيلاتك الطبية. يمكنك أيضاً تفعيل صلاحيات الكاميرا والتنبيهات والميكروفون من متصفحك للحصول على كامل مزايا النظام الطبي الإلكتروني.'
+                : 'We use cookies to secure your session and optimize dashboard preferences. You can also configure camera, microphone, and notification settings for a complete medical experience.' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <UButton
+            class="flex-1 text-center justify-center"
+            color="teal"
+            size="sm"
+            @click="acceptCookies"
+          >
+            {{ currentLang === 'ar' ? 'قبول الكل' : 'Accept All' }}
+          </UButton>
+          <UButton
+            class="flex-1 text-center justify-center text-slate-300"
+            color="gray"
+            variant="soft"
+            size="sm"
+            @click="openPermissionsModal"
+          >
+            <UIcon name="i-heroicons-cog-6-tooth" class="w-4 h-4" />
+            {{ currentLang === 'ar' ? 'إعدادات الصلاحيات' : 'Manage Permissions' }}
+          </UButton>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Security & Permissions Center Modal -->
+    <UModal v-model:open="permissionsModalOpen">
+      <template #content>
+        <div class="p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6">
+          <div class="flex justify-between items-start border-b border-slate-800 pb-4">
+            <div class="space-y-1">
+              <h3 class="text-lg font-bold text-slate-100">
+                {{ currentLang === 'ar' ? 'مركز صلاحيات وأمان المتصفح' : 'System Security & Device Permissions' }}
+              </h3>
+              <p class="text-xs text-slate-400">
+                {{ currentLang === 'ar' ? 'إدارة صلاحيات الأجهزة والأمان الخاصة بملفات المرضى' : 'Manage browser permissions for scanner, microphone, and clinical alerts.' }}
+              </p>
+            </div>
+            <UButton
+              color="gray"
+              variant="ghost"
+              icon="i-heroicons-x-mark"
+              size="sm"
+              @click="permissionsModalOpen = false"
+            />
+          </div>
+
+          <!-- Permissions List -->
+          <div class="space-y-4">
+            <!-- Camera Row -->
+            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="p-2 rounded-lg bg-teal-500/10 text-teal-400">
+                  <UIcon name="i-heroicons-camera" class="w-5 h-5" />
+                </span>
+                <div class="flex-grow">
+                  <span class="text-sm font-semibold text-slate-200 block">
+                    {{ currentLang === 'ar' ? 'صلاحية الكاميرا (المسح الضوئي)' : 'Camera Access (Document Scanner)' }}
+                  </span>
+                  <span class="text-xs text-slate-500">
+                    {{ currentLang === 'ar' ? 'مطلوب لالتقاط صور التقارير والروشتات الطبية للمريض' : 'Required to capture radiology scans & paper documents.' }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
+                  :class="getStatusBadgeClass(permissionStatus.camera)"
+                >
+                  {{ formatStatusText(permissionStatus.camera) }}
+                </span>
+                <UButton
+                  v-if="permissionStatus.camera !== 'granted'"
+                  color="teal"
+                  size="xs"
+                  variant="soft"
+                  @click="requestCameraPermission"
+                >
+                  {{ currentLang === 'ar' ? 'تفعيل' : 'Allow' }}
+                </UButton>
+              </div>
+            </div>
+
+            <!-- Microphone Row -->
+            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <UIcon name="i-heroicons-microphone" class="w-5 h-5" />
+                </span>
+                <div class="flex-grow">
+                  <span class="text-sm font-semibold text-slate-200 block">
+                    {{ currentLang === 'ar' ? 'صلاحية الميكروفون (الإملاء الصوتي)' : 'Microphone Access (Voice Dictation)' }}
+                  </span>
+                  <span class="text-xs text-slate-500">
+                    {{ currentLang === 'ar' ? 'يستخدم لإملاء الملاحظات والتشخيصات الطبية صوتياً' : 'Allows dictating visit consult remarks and clinical notes.' }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
+                  :class="getStatusBadgeClass(permissionStatus.microphone)"
+                >
+                  {{ formatStatusText(permissionStatus.microphone) }}
+                </span>
+                <UButton
+                  v-if="permissionStatus.microphone !== 'granted'"
+                  color="teal"
+                  size="xs"
+                  variant="soft"
+                  @click="requestMicrophonePermission"
+                >
+                  {{ currentLang === 'ar' ? 'تفعيل' : 'Allow' }}
+                </UButton>
+              </div>
+            </div>
+
+            <!-- Notifications Row -->
+            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="p-2 rounded-lg bg-purple-500/10 text-purple-400">
+                  <UIcon name="i-heroicons-bell" class="w-5 h-5" />
+                </span>
+                <div class="flex-grow">
+                  <span class="text-sm font-semibold text-slate-200 block">
+                    {{ currentLang === 'ar' ? 'تنبيهات النظام' : 'System Notifications' }}
+                  </span>
+                  <span class="text-xs text-slate-500">
+                    {{ currentLang === 'ar' ? 'مهم للحصول على تنبيهات وتحذيرات المؤشرات الحيوية الطارئة' : 'Used for urgent blood pressure or glucose vital alerts.' }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
+                  :class="getStatusBadgeClass(permissionStatus.notifications)"
+                >
+                  {{ formatStatusText(permissionStatus.notifications) }}
+                </span>
+                <UButton
+                  v-if="permissionStatus.notifications !== 'granted'"
+                  color="teal"
+                  size="xs"
+                  variant="soft"
+                  @click="requestNotificationPermission"
+                >
+                  {{ currentLang === 'ar' ? 'تفعيل' : 'Allow' }}
+                </UButton>
+              </div>
+            </div>
+          </div>
+
+          <!-- Help Info for blocked state -->
+          <div
+            v-if="hasBlockedPermission"
+            class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs flex gap-3 leading-relaxed"
+          >
+            <UIcon name="i-heroicons-information-circle" class="w-5 h-5 shrink-0" />
+            <div>
+              <span class="font-bold block mb-0.5">
+                {{ currentLang === 'ar' ? 'تعديل الصلاحيات المحظورة:' : 'Changing Blocked Permissions:' }}
+              </span>
+              <p>
+                {{ currentLang === 'ar'
+                  ? 'إذا تم حظر الكاميرا أو التنبيهات سابقاً، يرجى النقر على أيقونة القفل (🔒) الموجودة بجانب شريط عنوان المتصفح بالأعلى وتغيير الإعدادات إلى "سماح".'
+                  : 'If a device was previously blocked, click the Lock icon (🔒) in your browser address bar and modify the permission status to "Allow".' }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+            <UButton color="gray" variant="soft" @click="permissionsModalOpen = false">
+              {{ currentLang === 'ar' ? 'إغلاق' : 'Close' }}
+            </UButton>
+          </div>
+        </div>
+      </template>
+    </UModal>
+
+    <!-- Floating Quick Settings Trigger Button -->
+    <div class="fixed bottom-6 right-6 z-[9990]" v-if="!showCookieBanner">
+      <UButton
+        color="teal"
+        variant="solid"
+        size="md"
+        class="rounded-full shadow-2xl hover:scale-105 transition-transform bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+        icon="i-heroicons-shield-check"
+        @click="openPermissionsModal"
+      >
+        <span class="text-xs font-semibold hidden md:inline ml-1.5">
+          {{ currentLang === 'ar' ? 'الأمان والصلاحيات' : 'Security Settings' }}
+        </span>
+      </UButton>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted, watch } from 'vue';
+import { useI18n } from '~/composables/useI18n';
+
+const { currentLang } = useI18n();
+const toast = useToast();
+
+const showCookieBanner = ref(false);
+const permissionsModalOpen = ref(false);
+
+const permissionStatus = ref({
+  camera: 'prompt',
+  microphone: 'prompt',
+  notifications: 'prompt'
+});
+
+const hasBlockedPermission = computed(() => {
+  return permissionStatus.value.camera === 'denied' ||
+         permissionStatus.value.microphone === 'denied' ||
+         permissionStatus.value.notifications === 'denied';
+});
+
+onMounted(() => {
+  // Check cookie consent
+  const consent = localStorage.getItem('cookies-accepted');
+  if (!consent) {
+    showCookieBanner.value = true;
+  }
+  // Check browser permissions
+  checkPermissions();
+});
+
+const acceptCookies = () => {
+  localStorage.setItem('cookies-accepted', 'true');
+  showCookieBanner.value = false;
+  toast.add({
+    title: currentLang.value === 'ar' ? 'تم حفظ تفضيلات الخصوصية' : 'Privacy preferences saved',
+    color: 'green'
+  });
+};
+
+const openPermissionsModal = () => {
+  permissionsModalOpen.value = true;
+  checkPermissions();
+};
+
+const checkPermissions = async () => {
+  // 1. Notifications
+  if (typeof window !== 'undefined' && 'Notification' in window) {
+    permissionStatus.value.notifications = Notification.permission;
+  } else {
+    permissionStatus.value.notifications = 'unsupported';
+  }
+
+  // 2. Camera & Microphone Queries (using try-catch fallback for browsers like Safari)
+  if (typeof window !== 'undefined' && navigator.permissions && navigator.permissions.query) {
+    try {
+      const cam = await navigator.permissions.query({ name: 'camera' });
+      permissionStatus.value.camera = cam.state;
+      cam.onchange = () => { permissionStatus.value.camera = cam.state; };
+    } catch (e) {
+      permissionStatus.value.camera = 'prompt';
+    }
+
+    try {
+      const mic = await navigator.permissions.query({ name: 'microphone' });
+      permissionStatus.value.microphone = mic.state;
+      mic.onchange = () => { permissionStatus.value.microphone = mic.state; };
+    } catch (e) {
+      permissionStatus.value.microphone = 'prompt';
+    }
+  } else {
+    permissionStatus.value.camera = 'prompt';
+    permissionStatus.value.microphone = 'prompt';
+  }
+};
+
+const requestNotificationPermission = async () => {
+  if (typeof window !== 'undefined' && 'Notification' in window) {
+    try {
+      const result = await Notification.requestPermission();
+      permissionStatus.value.notifications = result;
+      if (result === 'granted') {
+        new Notification(currentLang.value === 'ar' ? 'تم تفعيل التنبيهات بنجاح' : 'Notifications enabled successfully');
+      }
+    } catch (error) {
+      console.error('Notification error:', error);
+    }
+  }
+};
+
+const requestCameraPermission = async () => {
+  if (typeof window !== 'undefined' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      const tempStream = await navigator.mediaDevices.getUserMedia({ video: true });
+      tempStream.getTracks().forEach(track => track.stop()); // release immediately
+      permissionStatus.value.camera = 'granted';
+      toast.add({
+        title: currentLang.value === 'ar' ? 'صلاحية الكاميرا: نشطة' : 'Camera permission: Granted',
+        color: 'green'
+      });
+    } catch (e) {
+      permissionStatus.value.camera = 'denied';
+      toast.add({
+        title: currentLang.value === 'ar' ? 'تم رفض صلاحية الكاميرا' : 'Camera permission denied',
+        color: 'red'
+      });
+    }
+  }
+};
+
+const requestMicrophonePermission = async () => {
+  if (typeof window !== 'undefined' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      const tempStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      tempStream.getTracks().forEach(track => track.stop()); // release immediately
+      permissionStatus.value.microphone = 'granted';
+      toast.add({
+        title: currentLang.value === 'ar' ? 'صلاحية الميكروفون: نشطة' : 'Microphone permission: Granted',
+        color: 'green'
+      });
+    } catch (e) {
+      permissionStatus.value.microphone = 'denied';
+      toast.add({
+        title: currentLang.value === 'ar' ? 'تم رفض صلاحية الميكروفون' : 'Microphone permission denied',
+        color: 'red'
+      });
+    }
+  }
+};
+
+const getStatusBadgeClass = (status) => {
+  if (status === 'granted') return 'bg-green-500/10 text-green-400 border border-green-500/20';
+  if (status === 'denied') return 'bg-red-500/10 text-red-400 border border-red-500/20';
+  return 'bg-amber-500/10 text-amber-400 border border-amber-500/20'; // prompt
+};
+
+const formatStatusText = (status) => {
+  if (status === 'granted') return currentLang.value === 'ar' ? 'مسموح' : 'Granted';
+  if (status === 'denied') return currentLang.value === 'ar' ? 'محظور' : 'Blocked';
+  if (status === 'unsupported') return currentLang.value === 'ar' ? 'غير مدعوم' : 'Unsupported';
+  return currentLang.value === 'ar' ? 'بحاجة لتفعيل' : 'Ask / Prompt';
+};
+</script>

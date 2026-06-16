@@ -1,0 +1,7 @@
+api/.env
+api/.env copy
+api/epr.db
+api/app/__pycache__
+__pycache__/
+api/uploads/*
+.env

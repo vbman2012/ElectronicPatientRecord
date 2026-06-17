@@ -2,11 +2,11 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
     <!-- Blood Sugar Section -->
     <div class="space-y-6">
-      <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4 shadow-lg">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="p-6 rounded-2xl space-y-4 shadow-lg theme-card">
+        <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--border-color);">
           <div class="flex items-center gap-2">
-            <UIcon name="i-heroicons-fire" class="w-5 h-5 text-red-400" />
-            <h3 class="text-base font-bold text-slate-100">
+            <UIcon name="i-heroicons-fire" class="w-5 h-5 text-danger" />
+            <h3 class="text-base font-bold" style="color: var(--text-primary);">
               {{ currentLang === 'ar' ? 'تسجيل قراءة السكر' : 'Log Blood Glucose' }}
             </h3>
           </div>
@@ -45,36 +45,37 @@
       </div>
 
       <!-- Glucose Logs List -->
-      <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
-        <h4 class="text-sm font-bold text-slate-400">
+      <div class="p-6 rounded-2xl space-y-4 theme-card">
+        <h4 class="text-sm font-bold" style="color: var(--text-muted);">
           {{ currentLang === 'ar' ? 'سجل قراءات السكر السابقة' : 'Historical Sugar Logs' }}
         </h4>
 
-        <div v-if="sugarLogs.length === 0" class="text-center py-12 border border-dashed border-slate-800 rounded-xl">
-          <p class="text-xs text-slate-500">{{ currentLang === 'ar' ? 'لا توجد قراءات سكر مسجلة' : 'No sugar logs recorded.' }}</p>
+        <div v-if="sugarLogs.length === 0" class="text-center py-12 rounded-xl" style="border: 1px dashed var(--border-color);">
+          <p class="text-xs" style="color: var(--text-muted);">{{ currentLang === 'ar' ? 'لا توجد قراءات سكر مسجلة' : 'No sugar logs recorded.' }}</p>
         </div>
 
         <div v-else class="space-y-3 max-h-80 overflow-y-auto pr-1">
           <div
             v-for="log in sugarLogs"
             :key="log.id"
-            class="p-4 bg-slate-950 border border-slate-850 rounded-xl flex items-center justify-between gap-4"
+            class="p-4 rounded-xl flex items-center justify-between gap-4"
+            style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);"
           >
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-lg font-bold text-slate-100">{{ log.reading_value }}</span>
-                <span class="text-xs text-slate-500">mg/dL</span>
+                <span class="text-lg font-bold" style="color: var(--text-primary);">{{ log.reading_value }}</span>
+                <span class="text-xs" style="color: var(--text-faint);">mg/dL</span>
                 <span
                   class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase"
-                  :class="getSugarStatusClass(log.reading_value, log.reading_type)"
+                  :style="getSugarStatusStyle(log.reading_value, log.reading_type)"
                 >
                   {{ getSugarStatusLabel(log.reading_value, log.reading_type) }}
                 </span>
               </div>
-              <span class="text-xs text-slate-500 block">
+              <span class="text-xs block" style="color: var(--text-faint);">
                 {{ formatSugarType(log.reading_type) }} | {{ formatDateTime(log.recorded_at) }}
               </span>
-              <p v-if="log.notes" class="text-xs text-slate-400 italic">"{{ log.notes }}"</p>
+              <p v-if="log.notes" class="text-xs italic" style="color: var(--text-muted);">"{{ log.notes }}"</p>
             </div>
             <UButton
               color="red"
@@ -90,11 +91,11 @@
 
     <!-- Blood Pressure Section -->
     <div class="space-y-6">
-      <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4 shadow-lg">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="p-6 rounded-2xl space-y-4 shadow-lg theme-card">
+        <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--border-color);">
           <div class="flex items-center gap-2">
-            <UIcon name="i-heroicons-heart" class="w-5 h-5 text-rose-400" />
-            <h3 class="text-base font-bold text-slate-100">
+            <UIcon name="i-heroicons-heart" class="w-5 h-5 text-danger" />
+            <h3 class="text-base font-bold" style="color: var(--text-primary);">
               {{ currentLang === 'ar' ? 'تسجيل ضغط الدم والنبض' : 'Log Blood Pressure & Pulse' }}
             </h3>
           </div>
@@ -137,40 +138,41 @@
       </div>
 
       <!-- BP Logs List -->
-      <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
-        <h4 class="text-sm font-bold text-slate-400">
+      <div class="p-6 rounded-2xl space-y-4 theme-card">
+        <h4 class="text-sm font-bold" style="color: var(--text-muted);">
           {{ currentLang === 'ar' ? 'سجل قراءات الضغط السابقة' : 'Historical BP Logs' }}
         </h4>
 
-        <div v-if="bpLogs.length === 0" class="text-center py-12 border border-dashed border-slate-800 rounded-xl">
-          <p class="text-xs text-slate-500">{{ currentLang === 'ar' ? 'لا توجد قراءات ضغط مسجلة' : 'No BP logs recorded.' }}</p>
+        <div v-if="bpLogs.length === 0" class="text-center py-12 rounded-xl" style="border: 1px dashed var(--border-color);">
+          <p class="text-xs" style="color: var(--text-muted);">{{ currentLang === 'ar' ? 'لا توجد قراءات ضغط مسجلة' : 'No BP logs recorded.' }}</p>
         </div>
 
         <div v-else class="space-y-3 max-h-80 overflow-y-auto pr-1">
           <div
             v-for="log in bpLogs"
             :key="log.id"
-            class="p-4 bg-slate-950 border border-slate-850 rounded-xl flex items-center justify-between gap-4"
+            class="p-4 rounded-xl flex items-center justify-between gap-4"
+            style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);"
           >
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-lg font-bold text-slate-100">{{ log.systolic }}/{{ log.diastolic }}</span>
-                <span class="text-xs text-slate-500">mmHg</span>
-                <span class="text-xs text-slate-400 flex items-center gap-1 ml-2">
-                  <UIcon name="i-heroicons-heart-solid" class="w-3.5 h-3.5 text-rose-500 animate-pulse" />
+                <span class="text-lg font-bold" style="color: var(--text-primary);">{{ log.systolic }}/{{ log.diastolic }}</span>
+                <span class="text-xs" style="color: var(--text-faint);">mmHg</span>
+                <span class="text-xs flex items-center gap-1 ml-2" style="color: var(--text-muted);">
+                  <UIcon name="i-heroicons-heart-solid" class="w-3.5 h-3.5 text-danger animate-pulse" />
                   {{ log.pulse }} bpm
                 </span>
                 <span
                   class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase"
-                  :class="getBpStatusClass(log.systolic, log.diastolic)"
+                  :style="getBpStatusStyle(log.systolic, log.diastolic)"
                 >
                   {{ getBpStatusLabel(log.systolic, log.diastolic) }}
                 </span>
               </div>
-              <span class="text-xs text-slate-500 block">
+              <span class="text-xs block" style="color: var(--text-faint);">
                 {{ formatDateTime(log.recorded_at) }}
               </span>
-              <p v-if="log.notes" class="text-xs text-slate-400 italic">"{{ log.notes }}"</p>
+              <p v-if="log.notes" class="text-xs italic" style="color: var(--text-muted);">"{{ log.notes }}"</p>
             </div>
             <UButton
               color="red"
@@ -183,6 +185,19 @@
         </div>
       </div>
     </div>
+
+    <!-- Confirm Delete Dialog -->
+    <ConfirmDialog
+      v-model:open="confirmOpen"
+      :type="confirmType"
+      :title="confirmTitle"
+      :description="confirmDescription"
+      :confirm-label="currentLang === 'ar' ? 'حذف' : 'Delete'"
+      :cancel-label="currentLang === 'ar' ? 'إلغاء' : 'Cancel'"
+      confirm-color="red"
+      :loading="deleteLoading"
+      @confirm="executeDelete"
+    />
   </div>
 </template>
 
@@ -294,11 +309,12 @@ const getSugarStatusLabel = (val, type) => {
   }
 };
 
-const getSugarStatusClass = (val, type) => {
+const getSugarStatusStyle = (val, type) => {
   const label = getSugarStatusLabel(val, type);
-  if (label === 'Normal' || label === 'طبيعي') return 'bg-green-500/10 text-green-400 border border-green-500/20';
-  if (label === 'Prediabetes' || label === 'مقدمات سكري') return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
-  return 'bg-red-500/10 text-red-400 border border-red-500/20';
+  const baseStyle = { borderRadius: '9999px', padding: '2px 8px', fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase', border: '1px solid' };
+  if (label === 'Normal' || label === 'طبيعي') return { ...baseStyle, backgroundColor: 'var(--color-success-dim)', color: 'var(--color-success)', borderColor: 'var(--color-success-dim)' };
+  if (label === 'Prediabetes' || label === 'مقدمات سكري') return { ...baseStyle, backgroundColor: 'var(--color-warning-dim)', color: 'var(--color-warning)', borderColor: 'var(--color-warning-dim)' };
+  return { ...baseStyle, backgroundColor: 'var(--color-danger-dim)', color: 'var(--color-danger)', borderColor: 'var(--color-danger-dim)' };
 };
 
 const getBpStatusLabel = (sys, dia) => {
@@ -308,11 +324,12 @@ const getBpStatusLabel = (sys, dia) => {
   return currentLang.value === 'ar' ? 'ضغط مرتفع جداً' : 'Stage 2 HTN';
 };
 
-const getBpStatusClass = (sys, dia) => {
+const getBpStatusStyle = (sys, dia) => {
   const label = getBpStatusLabel(sys, dia);
-  if (label === 'Normal' || label === 'طبيعي') return 'bg-green-500/10 text-green-400 border border-green-500/20';
-  if (label === 'Elevated' || label === 'مرتفع قليلاً') return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
-  return 'bg-red-500/10 text-red-400 border border-red-500/20';
+  const baseStyle = { borderRadius: '9999px', padding: '2px 8px', fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase', border: '1px solid' };
+  if (label === 'Normal' || label === 'طبيعي') return { ...baseStyle, backgroundColor: 'var(--color-success-dim)', color: 'var(--color-success)', borderColor: 'var(--color-success-dim)' };
+  if (label === 'Elevated' || label === 'مرتفع قليلاً') return { ...baseStyle, backgroundColor: 'var(--color-warning-dim)', color: 'var(--color-warning)', borderColor: 'var(--color-warning-dim)' };
+  return { ...baseStyle, backgroundColor: 'var(--color-danger-dim)', color: 'var(--color-danger)', borderColor: 'var(--color-danger-dim)' };
 };
 
 // Submit Actions
@@ -387,31 +404,60 @@ const submitBp = async () => {
 };
 
 // Delete Actions
-const deleteSugar = async (id) => {
-  if (!confirm(currentLang.value === 'ar' ? 'هل تريد حذف هذه القراءة؟' : 'Are you sure you want to delete this glucose log?')) return;
+// Confirm dialog state
+const confirmOpen = ref(false);
+const confirmType = ref('danger');
+const confirmTitle = ref('');
+const confirmDescription = ref('');
+const deleteLoading = ref(false);
+const pendingDelete = ref({ type: null, id: null });
+
+const showDeleteConfirm = (type, id) => {
+  pendingDelete.value = { type, id };
+  confirmType.value = 'danger';
+  if (type === 'sugar') {
+    confirmTitle.value = currentLang.value === 'ar' ? 'حذف قراءة السكر' : 'Delete Glucose Reading';
+    confirmDescription.value = currentLang.value === 'ar'
+      ? 'هل أنت متأكد من حذف هذه القراءة؟ لا يمكن التراجع عن هذا الإجراء.'
+      : 'Are you sure you want to delete this glucose reading? This action cannot be undone.';
+  } else {
+    confirmTitle.value = currentLang.value === 'ar' ? 'حذف قراءة الضغط' : 'Delete BP Reading';
+    confirmDescription.value = currentLang.value === 'ar'
+      ? 'هل أنت متأكد من حذف هذه القراءة؟ لا يمكن التراجع عن هذا الإجراء.'
+      : 'Are you sure you want to delete this blood pressure reading? This action cannot be undone.';
+  }
+  confirmOpen.value = true;
+};
+
+const executeDelete = async () => {
+  if (!pendingDelete.value.id) return;
+
+  deleteLoading.value = true;
   try {
-    await trackerService.deleteSugar(props.patientId, id);
+    if (pendingDelete.value.type === 'sugar') {
+      await trackerService.deleteSugar(props.patientId, pendingDelete.value.id);
+    } else {
+      await trackerService.deleteBp(props.patientId, pendingDelete.value.id);
+    }
     toast.add({ title: currentLang.value === 'ar' ? 'تم الحذف' : 'Log deleted', color: 'green' });
+    confirmOpen.value = false;
     loadVitals();
   } catch (error) {
     toast.add({ title: error.message || 'Failed to delete log', color: 'red' });
+  } finally {
+    deleteLoading.value = false;
+    pendingDelete.value = { type: null, id: null };
   }
 };
 
+const deleteSugar = async (id) => {
+  showDeleteConfirm('sugar', id);
+};
+
 const deleteBp = async (id) => {
-  if (!confirm(currentLang.value === 'ar' ? 'هل تريد حذف هذه القراءة؟' : 'Are you sure you want to delete this BP log?')) return;
-  try {
-    await trackerService.deleteBp(props.patientId, id);
-    toast.add({ title: currentLang.value === 'ar' ? 'تم الحذف' : 'Log deleted', color: 'green' });
-    loadVitals();
-  } catch (error) {
-    toast.add({ title: error.message || 'Failed to delete log', color: 'red' });
-  }
+  showDeleteConfirm('bp', id);
 };
 </script>
 
 <style scoped>
-.bg-slate-850 {
-  background-color: #1e293b;
-}
 </style>

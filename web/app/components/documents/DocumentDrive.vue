@@ -1,10 +1,10 @@
 <template>
   <div class="space-y-6">
     <!-- Action Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4" style="border-bottom: 1px solid var(--border-color);">
       <div class="flex items-center gap-3">
-        <UIcon name="i-heroicons-folder-open" class="w-6 h-6 text-teal-400" />
-        <h3 class="text-base font-bold text-slate-100">
+        <UIcon name="i-heroicons-folder-open" class="w-6 h-6 text-brand" />
+        <h3 class="text-base font-bold" style="color: var(--text-primary);">
           {{ currentLang === 'ar' ? 'سجل الملفات والمستندات الطبية' : 'Patient Document Drive' }}
         </h3>
       </div>
@@ -38,15 +38,15 @@
 
     <!-- Loading Skeleton -->
     <div v-if="loading" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <USkeleton class="h-32 w-full bg-slate-900 border border-slate-800 rounded-xl" />
-      <USkeleton class="h-32 w-full bg-slate-900 border border-slate-800 rounded-xl" />
-      <USkeleton class="h-32 w-full bg-slate-900 border border-slate-800 rounded-xl" />
+      <USkeleton class="h-32 w-full rounded-xl" style="background-color: var(--bg-card); border: 1px solid var(--border-color);" />
+      <USkeleton class="h-32 w-full rounded-xl" style="background-color: var(--bg-card); border: 1px solid var(--border-color);" />
+      <USkeleton class="h-32 w-full rounded-xl" style="background-color: var(--bg-card); border: 1px solid var(--border-color);" />
     </div>
 
     <!-- Empty State -->
-    <div v-else-if="filteredDocs.length === 0" class="text-center py-16 bg-slate-900/40 border border-dashed border-slate-800 rounded-2xl">
-      <UIcon name="i-heroicons-document-text" class="w-12 h-12 text-slate-700 mb-2" />
-      <p class="text-sm text-slate-500">
+    <div v-else-if="filteredDocs.length === 0" class="text-center py-16 rounded-2xl" style="background-color: var(--bg-surface); border: 1px dashed var(--border-color);">
+      <UIcon name="i-heroicons-document-text" class="w-12 h-12 mb-2" style="color: var(--text-faint);" />
+      <p class="text-sm" style="color: var(--text-muted);">
         {{ currentLang === 'ar' ? 'لا توجد مستندات مرفوعة في هذا القسم' : 'No documents uploaded in this category.' }}
       </p>
     </div>
@@ -56,11 +56,14 @@
       <div
         v-for="doc in filteredDocs"
         :key="doc.id"
-        class="group p-5 bg-slate-900 border border-slate-800 rounded-2xl hover:border-slate-700/60 transition-all shadow-lg flex flex-col justify-between relative"
+        class="group p-5 rounded-2xl transition-all shadow-lg flex flex-col justify-between relative theme-card"
+        style="border: 1px solid var(--border-color);"
+        @mouseenter="$event.currentTarget.style.borderColor = 'var(--border-strong)'"
+        @mouseleave="$event.currentTarget.style.borderColor = 'var(--border-color)'"
       >
         <!-- Category Badge -->
         <div class="absolute top-4 right-4 rtl:right-auto rtl:left-4">
-          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700/40 uppercase">
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase" style="background-color: var(--bg-surface-2); color: var(--text-muted); border: 1px solid var(--border-color);">
             {{ formatCategory(doc.category) }}
           </span>
         </div>
@@ -68,14 +71,14 @@
         <div class="space-y-4">
           <!-- File Icon & Details -->
           <div class="flex items-start gap-3">
-            <span class="p-3 rounded-xl bg-slate-800 border border-slate-700/50 flex items-center justify-center shrink-0">
+            <span class="p-3 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
               <UIcon :name="getFileIcon(doc.file_type)" :class="getFileIconColor(doc.file_type)" class="w-6 h-6" />
             </span>
             <div class="pr-16 rtl:pr-0 rtl:pl-16">
-              <h4 class="text-sm font-bold text-slate-100 line-clamp-1 group-hover:text-teal-400 transition-colors" :title="doc.file_name">
+              <h4 class="text-sm font-bold line-clamp-1 transition-colors group-hover:text-brand" :title="doc.file_name" style="color: var(--text-primary);">
                 {{ doc.file_name }}
               </h4>
-              <span class="text-[11px] text-slate-500 block mt-0.5">{{ doc.issuing_authority || '-' }}</span>
+              <span class="text-[11px] block mt-0.5" style="color: var(--text-faint);">{{ doc.issuing_authority || '-' }}</span>
             </div>
           </div>
 
@@ -84,19 +87,20 @@
             <span
               v-for="tag in doc.tags.split(',')"
               :key="tag"
-              class="px-1.5 py-0.5 rounded bg-teal-500/5 text-[10px] text-teal-400 border border-teal-500/10"
+              class="px-1.5 py-0.5 rounded text-[10px] border"
+              style="background-color: var(--brand-teal-soft); color: var(--brand-teal); border-color: var(--brand-teal-soft);"
             >
               #{{ tag.trim() }}
             </span>
           </div>
 
-          <p v-if="doc.notes" class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+          <p v-if="doc.notes" class="text-xs line-clamp-2 leading-relaxed" style="color: var(--text-muted);">
             {{ doc.notes }}
           </p>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex justify-between items-center border-t border-slate-800/80 pt-4 mt-4 text-xs text-slate-500">
+        <div class="flex justify-between items-center pt-4 mt-4 text-xs" style="border-top: 1px solid var(--border-color); color: var(--text-faint);">
           <span>{{ formatDate(doc.document_date) }}</span>
           <div class="flex gap-1">
             <!-- Download Button -->
@@ -132,10 +136,10 @@
     <!-- Upload Document Modal -->
     <UModal v-model:open="uploadModalOpen" scrollable class="max-w-4xl w-full">
       <template #content>
-        <div class="p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6">
+        <div class="p-6 rounded-xl space-y-6 theme-modal">
           <div>
-            <h3 class="text-lg font-bold text-slate-100">{{ t('upload') }}</h3>
-            <p class="text-xs text-slate-400 mt-1">
+            <h3 class="text-lg font-bold" style="color: var(--text-primary);">{{ t('upload') }}</h3>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">
               {{ currentLang === 'ar' ? 'اختر ملفاً وأدخل تفاصيل المستند الطبي لحفظه' : 'Select a medical report, prescription, or radiology file to upload.' }}
             </p>
           </div>
@@ -145,11 +149,11 @@
               <!-- Left Side: Source Input (File / Camera) -->
               <div class="space-y-4">
                 <!-- Upload Mode Toggle -->
-                <div class="flex gap-2 p-1 bg-slate-950/60 rounded-lg border border-slate-800 text-xs">
+                <div class="flex gap-2 p-1 rounded-lg text-xs" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
                   <button
                     type="button"
                     class="flex-1 py-1.5 px-3 rounded-md font-semibold transition-colors flex items-center justify-center gap-1.5"
-                    :class="uploadMode === 'file' ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20' : 'text-slate-400 hover:text-slate-200'"
+                    :style="uploadMode === 'file' ? { backgroundColor: 'var(--brand-teal-dim)', color: 'var(--brand-teal)', border: '1px solid var(--brand-teal-soft)' } : { color: 'var(--text-muted)' }"
                     @click="setUploadMode('file')"
                   >
                     <UIcon name="i-heroicons-document-arrow-up" class="w-4 h-4" />
@@ -158,7 +162,7 @@
                   <button
                     type="button"
                     class="flex-1 py-1.5 px-3 rounded-md font-semibold transition-colors flex items-center justify-center gap-1.5"
-                    :class="uploadMode === 'camera' ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20' : 'text-slate-400 hover:text-slate-200'"
+                    :style="uploadMode === 'camera' ? { backgroundColor: 'var(--brand-teal-dim)', color: 'var(--brand-teal)', border: '1px solid var(--brand-teal-soft)' } : { color: 'var(--text-muted)' }"
                     @click="setUploadMode('camera')"
                   >
                     <UIcon name="i-heroicons-camera" class="w-4 h-4" />
@@ -172,7 +176,8 @@
                     type="file"
                     ref="fileInputRef"
                     @change="onFileSelected"
-                    class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-500/10 file:text-teal-400 file:cursor-pointer hover:file:bg-teal-500/20"
+                    class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:cursor-pointer"
+                    style="color: var(--text-muted);"
                   />
                 </UFormField>
 
@@ -266,10 +271,10 @@
                 </div>
 
                 <!-- Scanner Controls (visible after capture/selection of image) -->
-                <div v-if="capturedImage" class="p-4 bg-slate-950/60 backdrop-blur-md border border-slate-800 rounded-xl space-y-4 mt-4">
-                  <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
-                    <UIcon name="i-heroicons-sparkles" class="w-4 h-4 text-teal-400" />
-                    <span class="text-xs font-bold text-slate-200">
+                <div v-if="capturedImage" class="p-4 backdrop-blur-md rounded-xl space-y-4 mt-4" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
+                  <div class="flex items-center gap-2 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                    <UIcon name="i-heroicons-sparkles" class="w-4 h-4 text-brand" />
+                    <span class="text-xs font-bold" style="color: var(--text-secondary);">
                       {{ currentLang === 'ar' ? 'خيارات تحسين المستند والتعرف على النصوص' : 'Document Scanner & OCR Options' }}
                     </span>
                   </div>
@@ -349,11 +354,11 @@
 
                 <!-- Save Format Toggle -->
                 <UFormField :label="currentLang === 'ar' ? 'صيغة حفظ الملف' : 'Save Format'" name="save_as_pdf">
-                  <div class="flex gap-2 p-1 bg-slate-950/60 rounded-lg border border-slate-800 text-xs w-full">
+                  <div class="flex gap-2 p-1 rounded-lg text-xs w-full" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
                     <button
                       type="button"
                       class="flex-1 py-1.5 px-3 rounded-md font-semibold transition-colors flex items-center justify-center gap-1.5"
-                      :class="!uploadForm.save_as_pdf ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20' : 'text-slate-400 hover:text-slate-200'"
+                      :style="!uploadForm.save_as_pdf ? { backgroundColor: 'var(--brand-teal-dim)', color: 'var(--brand-teal)', border: '1px solid var(--brand-teal-soft)' } : { color: 'var(--text-muted)' }"
                       @click="uploadForm.save_as_pdf = false"
                     >
                       <UIcon name="i-heroicons-photo" class="w-4 h-4" />
@@ -362,7 +367,7 @@
                     <button
                       type="button"
                       class="flex-1 py-1.5 px-3 rounded-md font-semibold transition-colors flex items-center justify-center gap-1.5"
-                      :class="uploadForm.save_as_pdf ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20' : 'text-slate-400 hover:text-slate-200'"
+                      :style="uploadForm.save_as_pdf ? { backgroundColor: 'var(--brand-teal-dim)', color: 'var(--brand-teal)', border: '1px solid var(--brand-teal-soft)' } : { color: 'var(--text-muted)' }"
                       @click="uploadForm.save_as_pdf = true"
                     >
                       <UIcon name="i-heroicons-document-text" class="w-4 h-4" />
@@ -379,7 +384,7 @@
             </div>
 
             <!-- Actions -->
-            <div class="flex justify-end gap-3 border-t border-slate-800 pt-4">
+            <div class="flex justify-end gap-3 pt-4" style="border-top: 1px solid var(--border-color);">
               <UButton color="gray" variant="ghost" @click="uploadModalOpen = false">
                 {{ t('cancel') }}
               </UButton>
@@ -395,13 +400,13 @@
     <!-- Document Previewer Modal -->
     <UModal v-model:open="previewModalOpen" class="max-w-4xl w-full">
       <template #content>
-        <div class="p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-4 w-full flex flex-col h-[80vh]">
-          <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-            <h3 class="text-base font-bold text-slate-100">{{ previewDoc?.file_name }}</h3>
+        <div class="p-6 rounded-xl space-y-4 w-full flex flex-col h-[80vh] theme-modal">
+          <div class="flex justify-between items-center pb-3" style="border-bottom: 1px solid var(--border-color);">
+            <h3 class="text-base font-bold" style="color: var(--text-primary);">{{ previewDoc?.file_name }}</h3>
             <UButton color="gray" variant="ghost" icon="i-heroicons-x-mark" size="sm" @click="previewModalOpen = false" />
           </div>
-          
-          <div class="flex-grow bg-slate-950 rounded-lg overflow-hidden relative flex items-center justify-center">
+
+          <div class="flex-grow rounded-lg overflow-hidden relative flex items-center justify-center" style="background-color: var(--bg-surface-2);">
             <iframe
               v-if="previewDoc?.file_type === 'application/pdf'"
               :src="previewUrl"
@@ -417,6 +422,19 @@
         </div>
       </template>
     </UModal>
+
+    <!-- Confirm Delete Dialog -->
+    <ConfirmDialog
+      v-model:open="confirmOpen"
+      type="danger"
+      :title="currentLang === 'ar' ? 'حذف المستند' : 'Delete Document'"
+      :description="confirmDescription"
+      :confirm-label="currentLang === 'ar' ? 'حذف' : 'Delete'"
+      :cancel-label="currentLang === 'ar' ? 'إلغاء' : 'Cancel'"
+      confirm-color="red"
+      :loading="deleteLoading"
+      @confirm="executeDelete"
+    />
   </div>
 </template>
 
@@ -642,20 +660,40 @@ const previewFile = (doc) => {
   previewModalOpen.value = true;
 };
 
+// Confirm dialog state for document deletion
+const confirmOpen = ref(false);
+const confirmDescription = ref('');
+const deleteLoading = ref(false);
+const pendingDeleteId = ref(null);
+
 const deleteFile = async (docId) => {
-  if (!confirm(currentLang.value === 'ar' ? 'هل أنت متأكد من رغبتك في حذف هذا المستند؟' : 'Are you sure you want to delete this document?')) return;
+  pendingDeleteId.value = docId;
+  confirmDescription.value = currentLang.value === 'ar'
+    ? 'هل أنت متأكد من رغبتك في حذف هذا المستند؟ لا يمكن التراجع عن هذا الإجراء.'
+    : 'Are you sure you want to delete this document? This action cannot be undone.';
+  confirmOpen.value = true;
+};
+
+const executeDelete = async () => {
+  if (!pendingDeleteId.value) return;
+
+  deleteLoading.value = true;
   try {
-    await documentService.delete(props.patientId, docId);
+    await documentService.delete(props.patientId, pendingDeleteId.value);
     toast.add({
       title: currentLang.value === 'ar' ? 'تم حذف المستند بنجاح' : 'Document deleted successfully',
       color: 'green'
     });
+    confirmOpen.value = false;
     loadDocuments();
   } catch (error) {
     toast.add({
       title: error.message || 'Failed to delete document',
       color: 'red'
     });
+  } finally {
+    deleteLoading.value = false;
+    pendingDeleteId.value = null;
   }
 };
 

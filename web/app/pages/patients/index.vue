@@ -3,8 +3,8 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-slate-100">{{ t('patients') }}</h1>
-        <p class="text-sm text-slate-400">
+        <h1 class="text-2xl font-bold" style="color: var(--text-primary);">{{ t('patients') }}</h1>
+        <p class="text-sm" style="color: var(--text-muted);">
           {{ currentLang === 'ar' ? 'البحث عن المرضى المسجلين وإدارة بياناتهم الديموغرافية' : 'Search registered patients and manage their demographic files.' }}
         </p>
       </div>
@@ -22,7 +22,7 @@
     </div>
 
     <!-- Filter Bar -->
-    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center gap-4">
+    <div class="p-4 rounded-xl flex flex-col md:flex-row items-center gap-4 card-bg" style="border: 1px solid var(--border-color);">
       <div class="w-full md:flex-grow">
         <UInput
           v-model="searchQuery"
@@ -62,48 +62,48 @@
     </div>
 
     <!-- Patient Table -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+    <div class="rounded-xl overflow-hidden shadow-xl card-bg" style="border: 1px solid var(--border-color);">
       <div v-if="store.loading" class="p-8 space-y-4">
-        <USkeleton class="h-8 w-full bg-slate-800" />
-        <USkeleton class="h-8 w-full bg-slate-800" />
-        <USkeleton class="h-8 w-full bg-slate-800" />
+        <USkeleton class="h-8 w-full" style="background-color: var(--bg-surface-2);" />
+        <USkeleton class="h-8 w-full" style="background-color: var(--bg-surface-2);" />
+        <USkeleton class="h-8 w-full" style="background-color: var(--bg-surface-2);" />
       </div>
 
       <div v-else-if="store.patients.length === 0" class="text-center py-16">
-        <UIcon name="i-heroicons-users" class="w-16 h-16 text-slate-700 mb-2" />
-        <p class="text-slate-400 text-sm font-medium">
+        <UIcon name="i-heroicons-users" class="w-16 h-16 mb-2" style="color: var(--text-faint);" />
+        <p class="text-sm font-medium" style="color: var(--text-muted);">
           {{ currentLang === 'ar' ? 'لم يتم العثور على أي مرضى مطبقين للمواصفات' : 'No patients found matching your search criteria.' }}
         </p>
       </div>
 
       <div v-else class="overflow-x-auto">
-        <table class="w-full text-left" :class="currentLang === 'ar' ? 'text-right' : 'text-left'">
+        <table class="w-full text-left theme-table" :class="currentLang === 'ar' ? 'text-right' : 'text-left'">
           <thead>
-            <tr class="border-b border-slate-800 text-xs font-semibold text-slate-400 bg-slate-900/50">
-              <th class="p-4">{{ t('patient_id') }}</th>
-              <th class="p-4">{{ t('full_name') }}</th>
-              <th class="p-4">{{ t('gender') }}</th>
-              <th class="p-4">{{ t('dob') }}</th>
-              <th class="p-4">{{ t('phone') }}</th>
-              <th class="p-4">{{ t('blood_type') }}</th>
-              <th class="p-4 text-center">{{ currentLang === 'ar' ? 'خيارات' : 'Actions' }}</th>
+            <tr style="border-bottom: 1px solid var(--border-color); background-color: var(--bg-surface-2);">
+              <th class="p-4 text-xs font-semibold" style="color: var(--text-muted);">{{ t('patient_id') }}</th>
+              <th class="p-4 text-xs font-semibold" style="color: var(--text-muted);">{{ t('full_name') }}</th>
+              <th class="p-4 text-xs font-semibold" style="color: var(--text-muted);">{{ t('gender') }}</th>
+              <th class="p-4 text-xs font-semibold" style="color: var(--text-muted);">{{ t('dob') }}</th>
+              <th class="p-4 text-xs font-semibold" style="color: var(--text-muted);">{{ t('phone') }}</th>
+              <th class="p-4 text-xs font-semibold" style="color: var(--text-muted);">{{ t('blood_type') }}</th>
+              <th class="p-4 text-center text-xs font-semibold" style="color: var(--text-muted);">{{ currentLang === 'ar' ? 'خيارات' : 'Actions' }}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-800/60 text-sm text-slate-300">
-            <tr v-for="patient in store.patients" :key="patient.id" class="hover:bg-slate-850/40 transition-colors">
+          <tbody class="text-sm" style="color: var(--text-secondary);">
+            <tr v-for="patient in store.patients" :key="patient.id" class="transition-colors hover-surface" style="border-bottom: 1px solid var(--border-subtle);">
               <td class="p-4">
-                <NuxtLink :to="`/patients/${patient.id}`" class="text-teal-400 hover:text-teal-300 font-semibold cursor-pointer">
+                <NuxtLink :to="`/patients/${patient.id}`" class="font-semibold cursor-pointer text-brand hover:opacity-80">
                   {{ patient.patient_id }}
                 </NuxtLink>
               </td>
-              <td class="p-4 font-semibold text-slate-100">{{ patient.full_name }}</td>
+              <td class="p-4 font-semibold" style="color: var(--text-primary);">{{ patient.full_name }}</td>
               <td class="p-4">
                 <span class="capitalize">{{ formatGender(patient.gender) }}</span>
               </td>
               <td class="p-4">{{ formatDate(patient.date_of_birth) }}</td>
               <td class="p-4">{{ patient.phone || '-' }}</td>
               <td class="p-4">
-                <span v-if="patient.blood_type" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/50 text-xs font-bold">
+                <span v-if="patient.blood_type" class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: var(--bg-surface-3); color: var(--text-secondary); border: 1px solid var(--border-color);">
                   {{ patient.blood_type }}
                 </span>
                 <span v-else>-</span>
@@ -130,8 +130,8 @@
       </div>
 
       <!-- Pagination Footer -->
-      <div v-if="totalPages > 1" class="p-4 border-t border-slate-800 flex justify-between items-center bg-slate-900/30">
-        <span class="text-xs text-slate-400">
+      <div v-if="totalPages > 1" class="p-4 flex justify-between items-center" style="border-top: 1px solid var(--border-color); background-color: var(--bg-surface);">
+        <span class="text-xs" style="color: var(--text-muted);">
           {{ currentLang === 'ar' ? `صفحة ${store.page} من ${totalPages}` : `Page ${store.page} of ${totalPages}` }}
         </span>
         <div class="flex gap-2">
@@ -157,29 +157,18 @@
       </div>
     </div>
 
-    <!-- Confirm Delete Modal -->
-    <UModal v-model:open="deleteModalOpen">
-      <template #content>
-        <div class="p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6">
-          <div>
-            <h3 class="text-lg font-bold text-slate-100">
-              {{ currentLang === 'ar' ? 'تأكيد حذف ملف المريض؟' : 'Confirm Patient Deletion?' }}
-            </h3>
-            <p class="text-sm text-slate-400 mt-2">
-              {{ currentLang === 'ar' ? `هل أنت متأكد من رغبتك في حذف ملف المريض ${selectedPatient?.full_name}؟ لا يمكن التراجع عن هذا الإجراء.` : `Are you sure you want to delete the file of ${selectedPatient?.full_name}? This will soft delete their record.` }}
-            </p>
-          </div>
-          <div class="flex justify-end gap-3">
-            <UButton color="gray" variant="ghost" @click="deleteModalOpen = false">
-              {{ t('cancel') }}
-            </UButton>
-            <UButton color="red" @click="handleDelete" :loading="deleteLoading">
-              {{ t('delete') }}
-            </UButton>
-          </div>
-        </div>
-      </template>
-    </UModal>
+    <!-- Confirm Delete Dialog -->
+    <ConfirmDialog
+      v-model:open="deleteModalOpen"
+      type="danger"
+      :title="currentLang === 'ar' ? 'تأكيد حذف ملف المريض' : 'Confirm Patient Deletion'"
+      :description="deleteConfirmMessage"
+      :confirm-label="currentLang === 'ar' ? 'حذف' : 'Delete'"
+      :cancel-label="t('cancel')"
+      confirm-color="red"
+      :loading="deleteLoading"
+      @confirm="handleDelete"
+    />
   </div>
 </template>
 
@@ -222,6 +211,14 @@ const bloodTypeOptions = computed(() => [
 ]);
 
 const totalPages = computed(() => Math.ceil(store.total / store.size));
+
+const deleteConfirmMessage = computed(() => {
+  if (!selectedPatient.value) return '';
+  const name = selectedPatient.value.full_name;
+  return currentLang.value === 'ar'
+    ? `هل أنت متأكد من رغبتك في حذف ملف المريض ${name}؟ لا يمكن التراجع عن هذا الإجراء.`
+    : `Are you sure you want to delete ${name}'s patient file? This action cannot be undone.`;
+});
 
 onMounted(() => {
   store.fetchPatients();
@@ -285,7 +282,4 @@ const formatDate = (dateStr) => {
 </script>
 
 <style scoped>
-.bg-slate-850\/40 {
-  background-color: rgba(30, 41, 59, 0.4);
-}
 </style>

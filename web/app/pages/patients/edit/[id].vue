@@ -5,10 +5,9 @@
       <UButton
         to="/patients"
         color="gray"
-        variant="ghost"
+        variant="subtle"
         icon="i-heroicons-arrow-left"
         size="sm"
-        class="rtl:rotate-180"
       >
         {{ currentLang === 'ar' ? 'العودة لقائمة المرضى' : 'Back to Patients' }}
       </UButton>
@@ -16,23 +15,23 @@
 
     <!-- Header -->
     <div>
-      <h1 class="text-2xl font-bold text-slate-100">{{ currentLang === 'ar' ? 'تعديل بيانات المريض' : 'Edit Patient File' }}</h1>
-      <p class="text-sm text-slate-400">
+      <h1 class="text-2xl font-bold" style="color: var(--text-primary);">{{ currentLang === 'ar' ? 'تعديل بيانات المريض' : 'Edit Patient File' }}</h1>
+      <p class="text-sm" style="color: var(--text-muted);">
         {{ currentLang === 'ar' ? `تحديث الملف الطبي والرقم الطبي للمريض: ${form.patient_id || ''}` : `Update demographics and clinical settings for: ${form.patient_id || ''}` }}
       </p>
     </div>
 
     <!-- Form Container -->
-    <div v-if="loading" class="p-8 space-y-4 bg-slate-900 border border-slate-800 rounded-2xl">
-      <USkeleton class="h-8 w-full bg-slate-800" />
-      <USkeleton class="h-8 w-full bg-slate-800" />
-      <USkeleton class="h-8 w-full bg-slate-800" />
+    <div v-if="loading" class="p-8 space-y-4 rounded-2xl theme-card">
+      <USkeleton class="h-8 w-full" style="background-color: var(--bg-surface-2);" />
+      <USkeleton class="h-8 w-full" style="background-color: var(--bg-surface-2);" />
+      <USkeleton class="h-8 w-full" style="background-color: var(--bg-surface-2);" />
     </div>
 
-    <form v-else @submit.prevent="handleSubmit" class="space-y-6 bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl">
+    <form v-else @submit.prevent="handleSubmit" class="space-y-6 p-8 rounded-2xl shadow-xl theme-card">
       <!-- Section 1: Demographics -->
       <div class="space-y-4">
-        <h3 class="text-base font-bold text-teal-400 border-b border-slate-800 pb-2">
+        <h3 class="text-base font-bold pb-2 text-brand" style="border-bottom: 1px solid var(--border-color);">
           {{ currentLang === 'ar' ? '1. البيانات الشخصية' : '1. Personal Demographics' }}
         </h3>
         
@@ -61,7 +60,7 @@
 
       <!-- Section 2: Clinical Details -->
       <div class="space-y-4 pt-4">
-        <h3 class="text-base font-bold text-teal-400 border-b border-slate-800 pb-2">
+        <h3 class="text-base font-bold pb-2 text-brand" style="border-bottom: 1px solid var(--border-color);">
           {{ currentLang === 'ar' ? '2. الملف الطبي الأساسي' : '2. Baseline Clinical Profile' }}
         </h3>
 
@@ -87,7 +86,7 @@
       </div>
 
       <!-- Submit & Action bar -->
-      <div class="flex justify-end gap-4 border-t border-slate-800 pt-6">
+      <div class="flex justify-end gap-4 pt-6" style="border-top: 1px solid var(--border-color);">
         <UButton
           to="/patients"
           color="gray"

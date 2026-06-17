@@ -1,20 +1,22 @@
 <template>
-  <div class="min-h-screen flex flex-col justify-between bg-slate-900 text-slate-100 font-sans selection:bg-teal-500 selection:text-slate-900">
+  <div class="min-h-screen flex flex-col justify-between font-sans selection:bg-teal-500/30" style="background-color: var(--bg-app); color: var(--text-primary);">
     <header class="p-6 flex justify-between items-center max-w-7xl mx-auto w-full">
       <div class="flex items-center gap-2">
-        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
+        <span class="text-xl font-bold tracking-tight bg-linear-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
           EPR Platform
         </span>
       </div>
-      <div>
+      <div class="flex items-center gap-2">
         <UButton
-          color="gray"
+          color="neutral"
           variant="ghost"
           @click="toggleLang"
-          class="font-medium text-sm text-slate-300 hover:text-white"
+          class="font-medium text-sm"
+          style="color: var(--text-muted);"
         >
           {{ currentLang === 'ar' ? 'English' : 'العربية' }}
         </UButton>
+        <UColorModeButton />
       </div>
     </header>
 
@@ -22,7 +24,7 @@
       <slot />
     </main>
 
-    <footer class="p-6 text-center text-xs text-slate-500 border-t border-slate-850">
+    <footer class="p-6 text-center text-xs border-t" style="color: var(--text-faint); border-color: var(--border-color);">
       &copy; {{ new Date().getFullYear() }} EPR Healthcare Platform. All rights reserved.
     </footer>
   </div>
@@ -43,8 +45,4 @@ const toggleLang = () => {
 };
 </script>
 
-<style scoped>
-.bg-slate-850 {
-  background-color: #1e293b;
-}
-</style>
+<style scoped></style>

@@ -1,5 +1,8 @@
 .PHONY: help install install-api install-web start-api start-web start-all dev stop clean test test-api migrate-up migrate-down migrate-create logs api-shell web-shell network-info
 
+# Use virtual environment binaries if available
+export PATH := $(CURDIR)/api/.venv/bin:$(PATH)
+
 # Default target
 help:
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -117,7 +120,7 @@ test: test-api
 
 test-api:
 	@echo "🧪 Running API tests..."
-	@cd api && pytest -v
+	@cd api && python -m pytest -v
 	@echo "✅ API tests completed"
 
 # Utility targets

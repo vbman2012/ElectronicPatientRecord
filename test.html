@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل قراءات الضغط</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .list-group {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .badge-custom {
+            font-size: 0.625rem;
+            padding: 0.25rem 0.5rem;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .heart-pulse {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-light p-4">
+    <div class="container">
+        <h4 class="text-muted mb-3">سجل قراءات الضغط السابقة</h4>
+        
+        <ul class="list-group">
+            <!-- Reading 1 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">107/63</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 65 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٦ يونيو ٢٠٢٦، ٠٨:٠٠ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 2 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">103/58</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 66 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٦ يونيو ٢٠٢٦، ٠٥:٥٨ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 3 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">115/73</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 65 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٦ يونيو ٢٠٢٦، ٠٣:٥٨ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 4 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">95/53</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 61 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٥ يونيو ٢٠٢٦، ٠٨:٠٠ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 5 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">89/51</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 59 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٤ يونيو ٢٠٢٦، ٠٨:٥٧ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 6 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">114/72</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 63 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٣ يونيو ٢٠٢٦، ٠٩:٠٠ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 7 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">109/72</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 65 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٣ يونيو ٢٠٢٦، ٠٥:٥٦ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 8 with note (left arm) -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">103/63</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 62 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٢ يونيو ٢٠٢٦، ٠٦:٥٦ م</small>
+                    <p class="fst-italic text-muted small mb-0">"الذراع الايسر"</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 9 with note (right arm) -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">117/60</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 63 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٢ يونيو ٢٠٢٦، ٠٦:٥٥ م</small>
+                    <p class="fst-italic text-muted small mb-0">"الذراع الايمن"</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 10 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">114/67</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 62 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١١ يونيو ٢٠٢٦، ٠٨:٥٤ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 11 - Elevated -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">124/76</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 68 bpm
+                        </small>
+                        <span class="badge bg-warning text-dark badge-custom">مرتفع قليلاً</span>
+                    </div>
+                    <small class="text-muted d-block">١١ يونيو ٢٠٢٦، ٠١:٥٥ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+
+            <!-- Reading 12 -->
+            <li class="list-group-item d-flex justify-content-between align-items-start mb-2">
+                <div class="ms-2 me-auto">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="fw-bold fs-5">109/67</span>
+                        <small class="text-muted">mmHg</small>
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger heart-pulse"></i> 63 bpm
+                        </small>
+                        <span class="badge bg-success badge-custom">طبيعي</span>
+                    </div>
+                    <small class="text-muted d-block">١٠ يونيو ٢٠٢٦، ٠١:٥٢ م</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

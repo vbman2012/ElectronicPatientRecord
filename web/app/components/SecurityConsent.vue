@@ -3,18 +3,19 @@
     <!-- 1. Cookie Consent Banner -->
     <div
       v-if="showCookieBanner"
-      class="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md p-6 bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl backdrop-blur-md z-[9999] transition-transform duration-300 transform translate-y-0"
+      class="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md p-6 rounded-2xl shadow-2xl backdrop-blur-md z-[9999] transition-transform duration-300 transform translate-y-0"
+      style="background-color: var(--bg-surface); border: 1px solid var(--border-color);"
     >
       <div class="space-y-4">
         <div class="flex items-start gap-3">
-          <span class="p-2 bg-teal-500/10 text-teal-400 rounded-lg">
+          <span class="p-2 bg-brand-dim text-brand rounded-lg">
             <UIcon name="i-heroicons-shield-check" class="w-6 h-6" />
           </span>
           <div class="space-y-1">
-            <h4 class="text-sm font-bold text-slate-100">
+            <h4 class="text-sm font-bold" style="color: var(--text-primary);">
               {{ currentLang === 'ar' ? 'ملفات تعريف الارتباط والأمان' : 'Cookies & Browser Security' }}
             </h4>
-            <p class="text-xs text-slate-400 leading-relaxed">
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
               {{ currentLang === 'ar' 
                 ? 'نحن نستخدم ملفات تعريف الارتباط لتأمين حسابك وحفظ تفضيلاتك الطبية. يمكنك أيضاً تفعيل صلاحيات الكاميرا والتنبيهات والميكروفون من متصفحك للحصول على كامل مزايا النظام الطبي الإلكتروني.'
                 : 'We use cookies to secure your session and optimize dashboard preferences. You can also configure camera, microphone, and notification settings for a complete medical experience.' }}
@@ -32,9 +33,9 @@
             {{ currentLang === 'ar' ? 'قبول الكل' : 'Accept All' }}
           </UButton>
           <UButton
-            class="flex-1 text-center justify-center text-slate-300"
+            class="flex-1 text-center justify-center"
             color="gray"
-            variant="soft"
+            variant="subtle"
             size="sm"
             @click="openPermissionsModal"
           >
@@ -48,13 +49,13 @@
     <!-- 2. Security & Permissions Center Modal -->
     <UModal v-model:open="permissionsModalOpen" scrollable class="max-w-lg w-full">
       <template #content>
-        <div class="p-4 sm:p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6 max-h-[85vh] overflow-y-auto">
-          <div class="flex justify-between items-start border-b border-slate-800 pb-4 gap-4">
+        <div class="p-4 sm:p-6 rounded-xl space-y-6 max-h-[85vh] overflow-y-auto" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+          <div class="flex justify-between items-start pb-4 gap-4" style="border-bottom: 1px solid var(--border-color);">
             <div class="space-y-1">
-              <h3 class="text-lg font-bold text-slate-100">
+              <h3 class="text-lg font-bold" style="color: var(--text-primary);">
                 {{ currentLang === 'ar' ? 'مركز صلاحيات وأمان المتصفح' : 'System Security & Device Permissions' }}
               </h3>
-              <p class="text-xs text-slate-400">
+              <p class="text-xs" style="color: var(--text-muted);">
                 {{ currentLang === 'ar' ? 'إدارة صلاحيات الأجهزة والأمان الخاصة بملفات المرضى' : 'Manage browser permissions for scanner, microphone, and clinical alerts.' }}
               </p>
             </div>
@@ -70,16 +71,16 @@
           <!-- Permissions List -->
           <div class="space-y-4">
             <!-- Camera Row -->
-            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
               <div class="flex items-start sm:items-center gap-3">
-                <span class="p-2 rounded-lg bg-teal-500/10 text-teal-400 shrink-0">
+                <span class="p-2 rounded-lg bg-brand-dim text-brand shrink-0">
                   <UIcon name="i-heroicons-camera" class="w-5 h-5" />
                 </span>
                 <div class="flex-grow">
-                  <span class="text-sm font-semibold text-slate-200 block">
+                  <span class="text-sm font-semibold block" style="color: var(--text-secondary);">
                     {{ currentLang === 'ar' ? 'صلاحية الكاميرا (المسح الضوئي)' : 'Camera Access (Document Scanner)' }}
                   </span>
-                  <span class="text-xs text-slate-500 block mt-0.5">
+                  <span class="text-xs block mt-0.5" style="color: var(--text-faint);">
                     {{ currentLang === 'ar' ? 'مطلوب لالتقاط صور التقارير والروشتات الطبية للمريض' : 'Required to capture radiology scans & paper documents.' }}
                   </span>
                 </div>
@@ -88,7 +89,7 @@
               <div class="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 <span
                   class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
-                  :class="getStatusBadgeClass(permissionStatus.camera)"
+                  :style="getStatusBadgeStyle(permissionStatus.camera)"
                 >
                   {{ formatStatusText(permissionStatus.camera) }}
                 </span>
@@ -105,16 +106,16 @@
             </div>
  
             <!-- Microphone Row -->
-            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
               <div class="flex items-start sm:items-center gap-3">
-                <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 shrink-0">
+                <span class="p-2 rounded-lg bg-info-dim text-info shrink-0">
                   <UIcon name="i-heroicons-microphone" class="w-5 h-5" />
                 </span>
                 <div class="flex-grow">
-                  <span class="text-sm font-semibold text-slate-200 block">
+                  <span class="text-sm font-semibold block" style="color: var(--text-secondary);">
                     {{ currentLang === 'ar' ? 'صلاحية الميكروفون (الإملاء الصوتي)' : 'Microphone Access (Voice Dictation)' }}
                   </span>
-                  <span class="text-xs text-slate-500 block mt-0.5">
+                  <span class="text-xs block mt-0.5" style="color: var(--text-faint);">
                     {{ currentLang === 'ar' ? 'يستخدم لإملاء الملاحظات والتشخيصات الطبية صوتياً' : 'Allows dictating visit consult remarks and clinical notes.' }}
                   </span>
                 </div>
@@ -123,7 +124,7 @@
               <div class="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 <span
                   class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
-                  :class="getStatusBadgeClass(permissionStatus.microphone)"
+                  :style="getStatusBadgeStyle(permissionStatus.microphone)"
                 >
                   {{ formatStatusText(permissionStatus.microphone) }}
                 </span>
@@ -140,16 +141,16 @@
             </div>
  
             <!-- Notifications Row -->
-            <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: var(--bg-surface-2); border: 1px solid var(--border-color);">
               <div class="flex items-start sm:items-center gap-3">
-                <span class="p-2 rounded-lg bg-purple-500/10 text-purple-400 shrink-0">
+                <span class="p-2 rounded-lg shrink-0" style="background-color: rgba(139, 92, 246, 0.15); color: #a78bfa;">
                   <UIcon name="i-heroicons-bell" class="w-5 h-5" />
                 </span>
-                <div class="flex-grow">
-                  <span class="text-sm font-semibold text-slate-200 block">
+                <div class="grow">
+                  <span class="text-sm font-semibold block" style="color: var(--text-secondary);">
                     {{ currentLang === 'ar' ? 'تنبيهات النظام' : 'System Notifications' }}
                   </span>
-                  <span class="text-xs text-slate-500 block mt-0.5">
+                  <span class="text-xs block mt-0.5" style="color: var(--text-faint);">
                     {{ currentLang === 'ar' ? 'مهم للحصول على تنبيهات وتحذيرات المؤشرات الحيوية الطارئة' : 'Used for urgent blood pressure or glucose vital alerts.' }}
                   </span>
                 </div>
@@ -158,7 +159,7 @@
               <div class="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
                 <span
                   class="px-2.5 py-0.5 rounded text-xs font-bold capitalize"
-                  :class="getStatusBadgeClass(permissionStatus.notifications)"
+                  :style="getStatusBadgeStyle(permissionStatus.notifications)"
                 >
                   {{ formatStatusText(permissionStatus.notifications) }}
                 </span>
@@ -178,7 +179,8 @@
           <!-- Help Info for blocked state -->
           <div
             v-if="hasBlockedPermission"
-            class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs flex gap-3 leading-relaxed"
+            class="p-4 rounded-xl text-xs flex gap-3 leading-relaxed bg-warning-dim text-warning"
+            style="border: 1px solid var(--color-warning-dim);"
           >
             <UIcon name="i-heroicons-information-circle" class="w-5 h-5 shrink-0" />
             <div>
@@ -193,8 +195,8 @@
             </div>
           </div>
  
-          <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
-            <UButton color="gray" variant="soft" @click="permissionsModalOpen = false">
+          <div class="flex justify-end gap-3 pt-4" style="border-top: 1px solid var(--border-color);">
+            <UButton color="gray" variant="subtle" @click="permissionsModalOpen = false">
               {{ currentLang === 'ar' ? 'إغلاق' : 'Close' }}
             </UButton>
           </div>
@@ -206,13 +208,13 @@
     <div class="fixed bottom-6 right-6 z-[9990]" v-if="!showCookieBanner">
       <UButton
         color="teal"
-        variant="solid"
+        variant="subtle"
         size="md"
-        class="rounded-full shadow-2xl hover:scale-105 transition-transform bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+        class="rounded-full shadow-2xl hover:scale-105 transition-transform"
         icon="i-heroicons-shield-check"
         @click="openPermissionsModal"
       >
-        <span class="text-xs font-semibold hidden md:inline ml-1.5">
+        <span class="text-xs font-semibold hidden md:inline ml-1.5" style="color: var(--text-inverse);">
           {{ currentLang === 'ar' ? 'الأمان والصلاحيات' : 'Security Settings' }}
         </span>
       </UButton>
@@ -351,10 +353,27 @@ const requestMicrophonePermission = async () => {
   }
 };
 
-const getStatusBadgeClass = (status) => {
-  if (status === 'granted') return 'bg-green-500/10 text-green-400 border border-green-500/20';
-  if (status === 'denied') return 'bg-red-500/10 text-red-400 border border-red-500/20';
-  return 'bg-amber-500/10 text-amber-400 border border-amber-500/20'; // prompt
+const getStatusBadgeStyle = (status) => {
+  if (status === 'granted') {
+    return {
+      backgroundColor: 'var(--color-success-dim)',
+      color: 'var(--color-success)',
+      border: '1px solid var(--color-success-dim)'
+    };
+  }
+  if (status === 'denied') {
+    return {
+      backgroundColor: 'var(--color-danger-dim)',
+      color: 'var(--color-danger)',
+      border: '1px solid var(--color-danger-dim)'
+    };
+  }
+  // prompt/default
+  return {
+    backgroundColor: 'var(--color-warning-dim)',
+    color: 'var(--color-warning)',
+    border: '1px solid var(--color-warning-dim)'
+  };
 };
 
 const formatStatusText = (status) => {

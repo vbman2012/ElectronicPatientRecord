@@ -1,13 +1,337 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-:root {
-  font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+@theme {
+  --font-sans: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
 }
 
 [dir="rtl"] {
-  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* =====================================================
+   THEME-AWARE CSS CUSTOM PROPERTIES
+   Light mode = default, dark mode overrides via .dark
+   ===================================================== */
+:root {
+  font-family: var(--font-sans);
+
+  /* Surfaces - Light Mode */
+  --bg-app:        #f8fafc;
+  --bg-surface:    #ffffff;
+  --bg-surface-2:  #f1f5f9;
+  --bg-surface-3:  #e2e8f0;
+  --bg-hover:      #e2e8f0;
+  --bg-card:       #ffffff;
+  --bg-elevated:   #ffffff;
+  --bg-inset:      #f8fafc;
+
+  /* Borders - Light Mode */
+  --border-color:  #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --border-strong: #cbd5e1;
+
+  /* Text - Light Mode */
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  --text-faint:     #94a3b8;
+  --text-inverse:   #f8fafc;
+
+  /* Brand - Light Mode */
+  --brand-teal:     #0d9488;
+  --brand-teal-dim: rgba(13, 148, 136, 0.12);
+  --brand-teal-soft: rgba(13, 148, 136, 0.08);
+
+  /* Status Colors - Light Mode */
+  --color-success:     #10b981;
+  --color-success-dim: rgba(16, 185, 129, 0.12);
+  --color-warning:     #f59e0b;
+  --color-warning-dim: rgba(245, 158, 11, 0.12);
+  --color-danger:      #ef4444;
+  --color-danger-dim:  rgba(239, 68, 68, 0.12);
+  --color-info:        #3b82f6;
+  --color-info-dim:    rgba(59, 130, 246, 0.12);
+
+  /* Color mode button */
+  --icon-color: #475569;
+  --icon-hover-bg: #f1f5f9;
+
+  /* Transition speed */
+  --theme-transition: 220ms;
+
+  --ui-border: var(--ui-color-neutral-200);
+  --ui-border-muted: var(--ui-color-neutral-200);
+  --ui-border-accented: var(--ui-color-neutral-300);
+  --ui-border-inverted: var(--ui-color-neutral-900);
+}
+
+.dark {
+  /* Surfaces - Dark Mode */
+  --bg-app:        #020617;
+  --bg-surface:    #0f172a;
+  --bg-surface-2:  #1e293b;
+  --bg-surface-3:  #334155;
+  --bg-hover:      #1e293b;
+  --bg-card:       #0f172a;
+  --bg-elevated:   #1e293b;
+  --bg-inset:      #020617;
+
+  /* Borders - Dark Mode */
+  --border-color:  #1e293b;
+  --border-subtle: #0f172a;
+  --border-strong: #334155;
+
+  /* Text - Dark Mode */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #e2e8f0;
+  --text-muted:     #94a3b8;
+  --text-faint:     #64748b;
+  --text-inverse:   #0f172a;
+
+  /* Brand - Dark Mode */
+  --brand-teal:     #2dd4bf;
+  --brand-teal-dim: rgba(45, 212, 191, 0.15);
+  --brand-teal-soft: rgba(45, 212, 191, 0.1);
+
+  /* Status Colors - Dark Mode */
+  --color-success:     #34d399;
+  --color-success-dim: rgba(52, 211, 153, 0.15);
+  --color-warning:     #fbbf24;
+  --color-warning-dim: rgba(251, 191, 36, 0.15);
+  --color-danger:      #f87171;
+  --color-danger-dim:  rgba(248, 113, 113, 0.15);
+  --color-info:        #60a5fa;
+  --color-info-dim:    rgba(96, 165, 250, 0.15);
+
+  /* Color mode button */
+  --icon-color: #94a3b8;
+  --icon-hover-bg: #1e293b;
+  --ui-border: var(--ui-color-neutral-800);
+  --ui-border-muted: var(--ui-color-neutral-700);
+  --ui-border-accented: var(--ui-color-neutral-700);
+  --ui-border-inverted: white;
+}
+
+/* =====================================================
+   GLOBAL ELEMENT RESETS — THEME-AWARE
+   ===================================================== */
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+/* =====================================================
+   SMOOTH THEME TRANSITION
+   Apply to all visual elements that change on theme
+   ===================================================== */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, opacity;
+  transition-duration: var(--theme-transition);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Exclude elements where transitions cause issues */
+.no-transition,
+.no-transition *,
+[data-radix-popper-content-wrapper],
+[data-transition-exclude] {
+  transition: none !important;
+}
+
+/* =====================================================
+   COLOR MODE TOGGLE BUTTON FIXES
+   ===================================================== */
+.color-mode-btn,
+[data-color-mode-button],
+button[aria-label*="color"],
+button[aria-label*="theme"],
+button[aria-label*="dark"],
+button[aria-label*="light"] {
+  color: var(--icon-color) !important;
+  background-color: transparent !important;
+}
+
+.color-mode-btn:hover,
+[data-color-mode-button]:hover {
+  background-color: var(--icon-hover-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Force UColorModeButton icon to be visible */
+.dark [class*="i-heroicons-sun"],
+.dark [class*="i-lucide-sun"],
+[class*="i-heroicons-moon"],
+[class*="i-lucide-moon"] {
+  color: var(--icon-color);
+}
+
+/* =====================================================
+   NUXT UI COMPONENT OVERRIDES — THEME-AWARE
+   ===================================================== */
+
+/* Ghost / neutral buttons in light mode */
+:root:not(.dark) .btn-ghost-neutral,
+:root:not(.dark) [class*="variant-ghost"] {
+  color: var(--text-secondary);
+}
+:root:not(.dark) [class*="variant-ghost"]:hover {
+  background-color: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+/* Input fields */
+:root:not(.dark) input,
+:root:not(.dark) textarea,
+:root:not(.dark) select {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+:root:not(.dark) input::placeholder,
+:root:not(.dark) textarea::placeholder {
+  color: var(--text-faint);
+}
+
+/* =====================================================
+   LAYOUT SURFACE HELPERS - COMPREHENSIVE THEME UTILITIES
+   ===================================================== */
+.app-bg       { background-color: var(--bg-app); }
+.surface      { background-color: var(--bg-surface); }
+.surface-2    { background-color: var(--bg-surface-2); }
+.surface-3    { background-color: var(--bg-surface-3); }
+.card-bg      { background-color: var(--bg-card); }
+.elevated     { background-color: var(--bg-elevated); }
+.inset-bg     { background-color: var(--bg-inset); }
+.hover-surface { background-color: var(--bg-hover); }
+
+/* Border utilities */
+.app-border         { border-color: var(--border-color); }
+.app-border-subtle  { border-color: var(--border-subtle); }
+.app-border-strong  { border-color: var(--border-strong); }
+
+/* Text utilities */
+.text-app-primary   { color: var(--text-primary); }
+.text-app-secondary { color: var(--text-secondary); }
+.text-app-muted     { color: var(--text-muted); }
+.text-app-faint     { color: var(--text-faint); }
+.text-app-inverse   { color: var(--text-inverse); }
+.text-brand         { color: var(--brand-teal); }
+
+/* Status text utilities */
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger  { color: var(--color-danger); }
+.text-info    { color: var(--color-info); }
+
+/* Status background utilities */
+.bg-success-dim { background-color: var(--color-success-dim); }
+.bg-warning-dim { background-color: var(--color-warning-dim); }
+.bg-danger-dim  { background-color: var(--color-danger-dim); }
+.bg-info-dim    { background-color: var(--color-info-dim); }
+.bg-brand-dim   { background-color: var(--brand-teal-dim); }
+.bg-brand-soft  { background-color: var(--brand-teal-soft); }
+
+/* =====================================================
+   NUXT UI COMPONENT OVERRIDES — COMPREHENSIVE THEME
+   ===================================================== */
+
+/* Card/Panel backgrounds */
+.theme-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-panel {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-elevated {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* Form inputs theming */
+input, textarea, select {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-faint) !important;
+}
+
+/* Table theming */
+.theme-table {
+  background-color: var(--bg-card);
+}
+
+.theme-table thead {
+  background-color: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.theme-table td {
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.theme-table tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Modal/Dialog theming */
+.theme-modal {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-modal-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-modal-footer {
+  border-top: 1px solid var(--border-color);
+}
+
+/* Badge/Pill theming */
+.badge-brand {
+  background-color: var(--brand-teal-dim);
+  color: var(--brand-teal);
+  border: 1px solid var(--brand-teal-soft);
+}
+
+.badge-success {
+  background-color: var(--color-success-dim);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: var(--color-warning-dim);
+  color: var(--color-warning);
+}
+
+.badge-danger {
+  background-color: var(--color-danger-dim);
+  color: var(--color-danger);
+}
+
+.badge-info {
+  background-color: var(--color-info-dim);
+  color: var(--color-info);
 }
 
 /* Custom scrollbars */

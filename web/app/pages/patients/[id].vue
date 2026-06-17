@@ -26,47 +26,47 @@
     </div>
 
     <!-- Loading State -->
-    <div v-if="loading" class="p-8 space-y-4 bg-slate-900 border border-slate-800 rounded-2xl">
-      <USkeleton class="h-10 w-1/3 bg-slate-800" />
-      <USkeleton class="h-24 w-full bg-slate-800" />
+    <div v-if="loading" class="p-8 space-y-4 rounded-2xl theme-card">
+      <USkeleton class="h-10 w-1/3" style="background-color: var(--bg-surface-2);" />
+      <USkeleton class="h-24 w-full" style="background-color: var(--bg-surface-2);" />
     </div>
 
     <div v-else class="space-y-6">
       <!-- Patient Demographic Card -->
-      <div class="p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-850 border border-slate-800 relative overflow-hidden shadow-xl">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-teal-500/5 rounded-full blur-3xl pointer-events-none"></div>
-        
+      <div class="p-6 rounded-2xl relative overflow-hidden shadow-xl theme-card" style="background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);">
+        <div class="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl pointer-events-none bg-brand-soft"></div>
+
         <div class="flex flex-col md:flex-row justify-between gap-6">
           <div class="space-y-3">
             <div class="flex items-center gap-3">
-              <h1 class="text-2xl font-bold text-slate-100">{{ patient.full_name }}</h1>
-              <span class="px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20 text-xs font-bold">
+              <h1 class="text-2xl font-bold" style="color: var(--text-primary);">{{ patient.full_name }}</h1>
+              <span class="px-2 py-0.5 rounded text-xs font-bold badge-brand">
                 {{ patient.patient_id }}
               </span>
             </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-2 text-sm text-slate-400">
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-2 text-sm" style="color: var(--text-muted);">
               <div>
-                <span class="font-medium text-slate-500">{{ t('gender') }}:</span>
-                <span class="ml-1 text-slate-200 capitalize">{{ formatGender(patient.gender) }}</span>
+                <span class="font-medium" style="color: var(--text-faint);">{{ t('gender') }}:</span>
+                <span class="ml-1 capitalize" style="color: var(--text-secondary);">{{ formatGender(patient.gender) }}</span>
               </div>
               <div>
-                <span class="font-medium text-slate-500">{{ currentLang === 'ar' ? 'العمر' : 'Age' }}:</span>
-                <span class="ml-1 text-slate-200">{{ calculateAge(patient.date_of_birth) }}</span>
+                <span class="font-medium" style="color: var(--text-faint);">{{ currentLang === 'ar' ? 'العمر' : 'Age' }}:</span>
+                <span class="ml-1" style="color: var(--text-secondary);">{{ calculateAge(patient.date_of_birth) }}</span>
               </div>
               <div>
-                <span class="font-medium text-slate-500">{{ t('phone') }}:</span>
-                <span class="ml-1 text-slate-200">{{ patient.phone || '-' }}</span>
+                <span class="font-medium" style="color: var(--text-faint);">{{ t('phone') }}:</span>
+                <span class="ml-1" style="color: var(--text-secondary);">{{ patient.phone || '-' }}</span>
               </div>
               <div>
-                <span class="font-medium text-slate-500">{{ t('blood_type') }}:</span>
-                <span class="ml-1 text-slate-200 font-bold">{{ patient.blood_type || '-' }}</span>
+                <span class="font-medium" style="color: var(--text-faint);">{{ t('blood_type') }}:</span>
+                <span class="ml-1 font-bold" style="color: var(--text-secondary);">{{ patient.blood_type || '-' }}</span>
               </div>
             </div>
-            
-            <div class="text-sm text-slate-400">
-              <span class="font-medium text-slate-500">{{ t('address') }}:</span>
-              <span class="ml-1 text-slate-200">{{ patient.address || '-' }}</span>
+
+            <div class="text-sm" style="color: var(--text-muted);">
+              <span class="font-medium" style="color: var(--text-faint);">{{ t('address') }}:</span>
+              <span class="ml-1" style="color: var(--text-secondary);">{{ patient.address || '-' }}</span>
             </div>
           </div>
         </div>
@@ -75,38 +75,42 @@
       <!-- Allergies & Chronic Diseases Warning Panels -->
       <div v-if="patient.allergies || patient.chronic_diseases" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Allergies Banner -->
-        <div v-if="patient.allergies" class="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex gap-3">
+        <div v-if="patient.allergies" class="p-4 rounded-xl text-sm flex gap-3 bg-danger-dim text-danger" style="border: 1px solid var(--color-danger-dim);">
           <UIcon name="i-heroicons-exclamation-triangle" class="w-5 h-5 shrink-0" />
           <div>
             <span class="font-bold block mb-0.5">{{ t('allergies') }}</span>
-            <p class="text-xs text-red-300/90 leading-relaxed">{{ patient.allergies }}</p>
+            <p class="text-xs leading-relaxed" style="opacity: 0.9;">{{ patient.allergies }}</p>
           </div>
         </div>
 
         <!-- Chronic Disease Banner -->
-        <div v-if="patient.chronic_diseases" class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm flex gap-3">
+        <div v-if="patient.chronic_diseases" class="p-4 rounded-xl text-sm flex gap-3 bg-warning-dim text-warning" style="border: 1px solid var(--color-warning-dim);">
           <UIcon name="i-heroicons-shield-exclamation" class="w-5 h-5 shrink-0" />
           <div>
             <span class="font-bold block mb-0.5">{{ t('chronic_diseases') }}</span>
-            <p class="text-xs text-amber-300/90 leading-relaxed">{{ patient.chronic_diseases }}</p>
+            <p class="text-xs leading-relaxed" style="opacity: 0.9;">{{ patient.chronic_diseases }}</p>
           </div>
         </div>
       </div>
 
       <!-- Tab Selection -->
-      <div class="border-b border-slate-800">
+      <div style="border-bottom: 1px solid var(--border-color);">
         <nav class="flex gap-6">
           <button
             v-for="tab in tabs"
             :key="tab.id"
             @click="activeTab = tab.id"
             class="pb-4 text-sm font-semibold transition-colors relative"
-            :class="activeTab === tab.id ? 'text-teal-400' : 'text-slate-400 hover:text-slate-200'"
+            :class="activeTab === tab.id ? 'text-brand' : ''"
+            :style="activeTab !== tab.id ? { color: 'var(--text-muted)' } : {}"
+            @mouseenter="activeTab !== tab.id && $event.target.style.setProperty('color', 'var(--text-secondary)')"
+            @mouseleave="activeTab !== tab.id && $event.target.style.setProperty('color', 'var(--text-muted)')"
           >
             {{ tab.label }}
             <span
               v-if="activeTab === tab.id"
-              class="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-400 rounded-full"
+              class="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+              style="background-color: var(--brand-teal);"
             ></span>
           </button>
         </nav>
@@ -114,31 +118,31 @@
 
       <!-- Tab Content: Timeline -->
       <div v-if="activeTab === 'timeline'" class="space-y-6">
-        <h2 class="text-lg font-bold text-slate-200">{{ t('timeline') }}</h2>
+        <h2 class="text-lg font-bold" style="color: var(--text-secondary);">{{ t('timeline') }}</h2>
 
-        <div v-if="timeline.length === 0" class="text-center py-16 bg-slate-900 border border-slate-800 rounded-2xl">
-          <UIcon name="i-heroicons-queue-list" class="w-12 h-12 text-slate-700 mb-2" />
-          <p class="text-sm text-slate-500">
+        <div v-if="timeline.length === 0" class="text-center py-16 rounded-2xl theme-card">
+          <UIcon name="i-heroicons-queue-list" class="w-12 h-12 mb-2" style="color: var(--text-faint);" />
+          <p class="text-sm" style="color: var(--text-muted);">
             {{ currentLang === 'ar' ? 'السجل الطبي فارغ حالياً للمريض' : 'This patient\'s timeline is currently empty.' }}
           </p>
         </div>
 
-        <div v-else class="relative border-l border-slate-800 ml-4 pl-6 space-y-8 rtl:border-l-0 rtl:border-r rtl:ml-0 rtl:mr-4 rtl:pl-0 rtl:pr-6">
+        <div v-else class="relative ml-4 pl-6 space-y-8 rtl:ml-0 rtl:mr-4 rtl:pl-0 rtl:pr-6" style="border-left: 1px solid var(--border-color);">
           <div v-for="event in timeline" :key="event.id" class="relative">
             <!-- Event Icon Placement -->
-            <span class="absolute -left-10 top-0 flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border border-slate-800 text-slate-400 rtl:-left-0 rtl:-right-10">
+            <span class="absolute -left-10 top-0 flex items-center justify-center w-8 h-8 rounded-full rtl:-left-0 rtl:-right-10" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-muted);">
               <UIcon :name="getEventIcon(event.event_type)" :class="getEventIconColor(event.event_type)" class="w-4 h-4" />
             </span>
 
             <!-- Event Card -->
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-slate-700/60 transition-colors space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/60 pb-3">
+            <div class="p-6 rounded-2xl transition-colors space-y-4 theme-card" style="border: 1px solid var(--border-color);" @mouseenter="$event.currentTarget.style.borderColor = 'var(--border-strong)'" @mouseleave="$event.currentTarget.style.borderColor = 'var(--border-color)'">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3" style="border-bottom: 1px solid var(--border-subtle);">
                 <div>
-                  <h4 class="text-base font-bold text-slate-100">{{ event.title }}</h4>
-                  <span class="text-xs text-slate-500 block mt-0.5">{{ event.subtitle }}</span>
+                  <h4 class="text-base font-bold" style="color: var(--text-primary);">{{ event.title }}</h4>
+                  <span class="text-xs block mt-0.5" style="color: var(--text-faint);">{{ event.subtitle }}</span>
                 </div>
                 <div class="flex items-center gap-3">
-                  <span class="text-xs text-slate-400 font-semibold">{{ formatDateTime(event.date) }}</span>
+                  <span class="text-xs font-semibold" style="color: var(--text-muted);">{{ formatDateTime(event.date) }}</span>
                   <!-- Edit/Delete Actions for Doctors on Visits -->
                   <div v-if="event.event_type === 'visit' && auth.isDoctor" class="flex gap-1">
                     <UButton
@@ -153,27 +157,27 @@
               </div>
 
               <!-- Details Area based on type -->
-              <div v-if="event.event_type === 'visit'" class="space-y-3 text-sm leading-relaxed text-slate-300">
+              <div v-if="event.event_type === 'visit'" class="space-y-3 text-sm leading-relaxed" style="color: var(--text-secondary);">
                 <div v-if="event.details.symptoms">
-                  <span class="text-xs font-semibold text-slate-500 block mb-0.5">{{ currentLang === 'ar' ? 'الأعراض والشكوى' : 'Symptoms' }}</span>
+                  <span class="text-xs font-semibold block mb-0.5" style="color: var(--text-faint);">{{ currentLang === 'ar' ? 'الأعراض والشكوى' : 'Symptoms' }}</span>
                   <p class="whitespace-pre-line">{{ event.details.symptoms }}</p>
                 </div>
                 <div v-if="event.details.treatment">
-                  <span class="text-xs font-semibold text-slate-500 block mb-0.5">{{ currentLang === 'ar' ? 'العلاج الموصى به' : 'Treatment' }}</span>
+                  <span class="text-xs font-semibold block mb-0.5" style="color: var(--text-faint);">{{ currentLang === 'ar' ? 'العلاج الموصى به' : 'Treatment' }}</span>
                   <p class="whitespace-pre-line">{{ event.details.treatment }}</p>
                 </div>
                 <div v-if="event.details.prescription">
-                  <span class="text-xs font-semibold text-slate-500 block mb-0.5">{{ currentLang === 'ar' ? 'الروشتة الدوائية' : 'Prescription' }}</span>
-                  <p class="whitespace-pre-line font-mono text-teal-400">{{ event.details.prescription }}</p>
+                  <span class="text-xs font-semibold block mb-0.5" style="color: var(--text-faint);">{{ currentLang === 'ar' ? 'الروشتة الدوائية' : 'Prescription' }}</span>
+                  <p class="whitespace-pre-line font-mono text-brand">{{ event.details.prescription }}</p>
                 </div>
                 <div v-if="event.details.notes">
-                  <span class="text-xs font-semibold text-slate-500 block mb-0.5">{{ t('notes') }}</span>
-                  <p class="text-xs text-slate-400 whitespace-pre-line">{{ event.details.notes }}</p>
+                  <span class="text-xs font-semibold block mb-0.5" style="color: var(--text-faint);">{{ t('notes') }}</span>
+                  <p class="text-xs whitespace-pre-line" style="color: var(--text-muted);">{{ event.details.notes }}</p>
                 </div>
               </div>
-              
+
               <!-- Documents placeholder details -->
-              <div v-else-if="event.event_type === 'document'" class="text-sm text-slate-300">
+              <div v-else-if="event.event_type === 'document'" class="text-sm" style="color: var(--text-secondary);">
                 <p>{{ event.details.notes || '-' }}</p>
               </div>
             </div>
@@ -195,10 +199,10 @@
     <!-- New Consult Visit Modal -->
     <UModal v-model:open="visitModalOpen">
       <template #content>
-        <div class="p-6 bg-slate-900 border border-slate-800 rounded-xl space-y-6">
+        <div class="p-6 rounded-xl space-y-6 theme-modal">
           <div>
-            <h3 class="text-lg font-bold text-slate-100">{{ t('add_visit') }}</h3>
-            <p class="text-xs text-slate-400 mt-1">
+            <h3 class="text-lg font-bold" style="color: var(--text-primary);">{{ t('add_visit') }}</h3>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">
               {{ currentLang === 'ar' ? 'سجل الأعراض والتشخيص الطبي والعلاج والروشتة' : 'Record consultation details, diagnostics, treatment plan, and prescription.' }}
             </p>
           </div>
@@ -224,7 +228,7 @@
               <UTextarea v-model="visitForm.notes" placeholder="General consult remarks..." />
             </UFormField>
 
-            <div class="flex justify-end gap-3 border-t border-slate-800 pt-4">
+            <div class="flex justify-end gap-3 pt-4" style="border-top: 1px solid var(--border-color);">
               <UButton color="gray" variant="ghost" @click="visitModalOpen = false">
                 {{ t('cancel') }}
               </UButton>
